@@ -3,21 +3,21 @@
     "synthetic_motion_prediction": {
       "results": {
         "voxel_persistence": {
-          "future_event_auprc": 0.05659989240481486,
-          "future_event_f1": 0.09808816558698057,
-          "brier_score": 0.06614098697900772,
-          "event_rate_abs_error": 0.0054897889494895935,
+          "future_event_auprc": 0.055548664455084745,
+          "future_event_f1": 0.09434687502183955,
+          "brier_score": 0.0667308121919632,
+          "event_rate_abs_error": 0.005417443811893463,
           "best_threshold": 0.05,
-          "input_positive_rate": 0.04713866859674454,
+          "input_positive_rate": 0.04735090956091881,
           "param_count_K": 0.0
         },
         "f3": {
-          "future_event_auprc": 0.2824022932227642,
-          "future_event_f1": 0.3636650181239634,
-          "brier_score": 0.1631108671426773,
-          "event_rate_abs_error": 0.34627947211265564,
-          "best_threshold": 0.65,
-          "input_positive_rate": 0.04713866859674454,
+          "future_event_auprc": 0.35740067032241024,
+          "future_event_f1": 0.4068178116068652,
+          "brier_score": 0.03896971046924591,
+          "event_rate_abs_error": 0.0002197474241256714,
+          "best_threshold": 0.1,
+          "input_positive_rate": 0.04735090956091881,
           "param_count_K": 96.772
         }
       }
@@ -25,21 +25,21 @@
     "synthetic_rate_shift": {
       "results": {
         "voxel_persistence": {
-          "future_event_auprc": 0.04950385179723681,
-          "future_event_f1": 0.07918554494388126,
-          "brier_score": 0.06505239754915237,
-          "event_rate_abs_error": 0.007614903151988983,
+          "future_event_auprc": 0.04893077194415942,
+          "future_event_f1": 0.07691970418871123,
+          "brier_score": 0.06464017927646637,
+          "event_rate_abs_error": 0.007668793201446533,
           "best_threshold": 0.05,
-          "input_positive_rate": 0.046739257872104645,
+          "input_positive_rate": 0.04632291942834854,
           "param_count_K": 0.0
         },
         "f3": {
-          "future_event_auprc": 0.20795357379667975,
-          "future_event_f1": 0.29169253408751233,
-          "brier_score": 0.1684972494840622,
-          "event_rate_abs_error": 0.3522818088531494,
-          "best_threshold": 0.65,
-          "input_positive_rate": 0.046739257872104645,
+          "future_event_auprc": 0.27848549327680183,
+          "future_event_f1": 0.343552736171075,
+          "brier_score": 0.0373120941221714,
+          "event_rate_abs_error": 0.003147657960653305,
+          "best_threshold": 0.1,
+          "input_positive_rate": 0.04632291942834854,
           "param_count_K": 96.772
         }
       }
