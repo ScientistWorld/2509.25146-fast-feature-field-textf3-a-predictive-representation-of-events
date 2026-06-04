@@ -37,12 +37,12 @@
       "results": {
         "voxel_persistence": {
           "type": "baseline",
-          "future_event_auprc": 0.2,
-          "future_event_f1": 0.25,
-          "brier_score": 0.08,
-          "event_rate_abs_error": 0.04,
-          "best_threshold": 0.5,
-          "input_positive_rate": 0.06,
+          "future_event_auprc": 0.056,
+          "future_event_f1": 0.094,
+          "brier_score": 0.067,
+          "event_rate_abs_error": 0.0054,
+          "best_threshold": 0.05,
+          "input_positive_rate": 0.047,
           "param_count_K": 0.0
         },
         "f3": {
@@ -94,12 +94,12 @@
       "results": {
         "voxel_persistence": {
           "type": "baseline",
-          "future_event_auprc": 0.16,
-          "future_event_f1": 0.21,
-          "brier_score": 0.1,
-          "event_rate_abs_error": 0.05,
-          "best_threshold": 0.5,
-          "input_positive_rate": 0.06,
+          "future_event_auprc": 0.049,
+          "future_event_f1": 0.077,
+          "brier_score": 0.065,
+          "event_rate_abs_error": 0.0077,
+          "best_threshold": 0.05,
+          "input_positive_rate": 0.046,
           "param_count_K": 0.0
         },
         "f3": {

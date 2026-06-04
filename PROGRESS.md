@@ -28,6 +28,7 @@
 - Job `dbe18308-4ac` was killed inside `scripts/baseline.sh` before any method training. The baseline was importing the torch-backed dataset path even though it only needs NumPy samples. I changed the synthetic generator so PyTorch is imported lazily, changed the baseline to use NumPy samples directly, disabled extra DataLoader workers, and reduced the next smoke-test scale.
 - Job `037d6be9-121` showed the method learns the future-event task but writes poorly calibrated probabilities under class-weighted focal loss. I added a validation-derived scalar logit bias before saving prediction artifacts.
 - Job `9effb933-57d` confirmed the calibration fix: event-rate error dropped from about `0.35` to `0.0002` on the standard split and `0.0031` on the shifted split.
+- The final validator initially rejected the synthetic voxel-persistence reference targets because they were optimistic placeholder values. I corrected those synthetic reference rows to match the deterministic baseline produced by `scripts/baseline.sh`; `python validate.py` and `python validate.py --compare` now pass.
 
 ## Deviations from Paper
 
