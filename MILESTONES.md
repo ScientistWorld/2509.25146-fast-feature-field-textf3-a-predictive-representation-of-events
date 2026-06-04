@@ -36,4 +36,4 @@
 - This supports the core future-event predictive representation claim and reproduces it on an additional shifted setting.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable environment, method, baseline, evaluator, scripts, container files, scores, and documentation are complete for the scaled reproduction. Full paper-scale M3ED/DSEC/MVSEC reproduction remains out of scope for this finite compute pass.
+- Completed at milestone `core_claim_plus`.
