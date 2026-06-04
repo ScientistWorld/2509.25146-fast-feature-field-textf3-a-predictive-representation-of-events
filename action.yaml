@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
-milestone: method_runs
-notes: "Run calibrated F3 at the planned scaled benchmark size: 18 epochs, 640 train samples, 240 evaluation samples per split, then evaluate and compare scores."
+action: done
+milestone: core_claim_plus
+notes: "Calibrated F3 reproduces the core future-event prediction claim on the standard synthetic split and an additional shifted-motion split; environment, scripts, scores, and docs are packaged."
