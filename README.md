@@ -114,7 +114,7 @@ Run `scripts/reproduce.sh` or run a method that writes `outputs/<method>/{test,s
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
