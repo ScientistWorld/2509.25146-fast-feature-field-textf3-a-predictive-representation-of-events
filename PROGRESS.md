@@ -29,6 +29,7 @@
 - Job `037d6be9-121` showed the method learns the future-event task but writes poorly calibrated probabilities under class-weighted focal loss. I added a validation-derived scalar logit bias before saving prediction artifacts.
 - Job `9effb933-57d` confirmed the calibration fix: event-rate error dropped from about `0.35` to `0.0002` on the standard split and `0.0031` on the shifted split.
 - The final validator initially rejected the synthetic voxel-persistence reference targets because they were optimistic placeholder values. I corrected those synthetic reference rows to match the deterministic baseline produced by `scripts/baseline.sh`; `python validate.py` and `python validate.py --compare` now pass.
+- The current workspace validation was rerun on 2026-06-04 after the packaging audit; both `python validate.py` and `python validate.py --compare` pass.
 
 ## Deviations from Paper
 
