@@ -13,7 +13,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", choices=["event_frame", "voxel_persistence"], default="voxel_persistence")
     parser.add_argument("--output-dir", default=None)
-    parser.add_argument("--test-size", type=int, default=160)
+    parser.add_argument("--test-size", type=int, default=240)
     return parser.parse_args()
 
 

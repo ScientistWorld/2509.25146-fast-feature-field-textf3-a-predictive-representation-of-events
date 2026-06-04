@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Retry smoke test after reducing memory pressure: NumPy-only baseline, lazy torch data imports, no extra DataLoader workers, and smaller F3 training scale."
+test: false
+milestone: method_runs
+notes: "Run calibrated F3 at the planned scaled benchmark size: 18 epochs, 640 train samples, 240 evaluation samples per split, then evaluate and compare scores."

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -24,5 +24,10 @@
 - Job `dbe18308-4ac` exited with code 137 inside the baseline before the F3 method ran.
 - Removed baseline dependence on the torch-backed dataset path, made torch imports lazy in the synthetic data module, disabled DataLoader worker processes, and reduced the smoke-test scale before resubmission.
 
+### [2026-06-04 23:40] - method_runs
+- Job `037d6be9-121` completed successfully: voxel-persistence baseline ran, F3 trained for 10 epochs, prediction artifacts were written, and `python validate.py --compare` passed.
+- F3 beat the baseline on future-event prediction quality on both synthetic splits: test AUPRC/F1 `0.282/0.364` versus baseline `0.057/0.098`; shifted AUPRC/F1 `0.208/0.292` versus baseline `0.050/0.079`.
+- The F3 outputs were overconfident and overestimated event rate, so a validation logit-bias calibration step is being added before claiming `core_claim`.
+
 ## Stop Justification
-- Not stopped; a revised smoke-test compute job is being submitted.
+- Not stopped; a calibrated larger run is being submitted to target `core_claim`.

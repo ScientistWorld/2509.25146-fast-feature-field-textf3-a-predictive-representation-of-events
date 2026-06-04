@@ -14,5 +14,5 @@ set -e
 cd /home/user
 
 bash scripts/baseline.sh voxel_persistence
-bash scripts/method.sh --epochs 10 --batch-size 8 --train-size 320 --test-size 160
+bash scripts/method.sh --epochs 18 --batch-size 16 --train-size 640 --test-size 240
 python validate.py --compare
