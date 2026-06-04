@@ -4,12 +4,16 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- Future event AUPRC: average precision over all future spatiotemporal voxels; higher is better and is robust to sparse positives.
+- Future event F1: best thresholded F1 over a fixed threshold grid; higher is better.
+- Brier score: mean squared error between predicted event probability and binary future occupancy; lower is better.
+- Event-rate absolute error: absolute difference between predicted and observed positive voxel rates; lower is better and checks calibration under sparsity.
+- Parameter count: trainable parameters in thousands; lower is better as a resource constraint.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The reusable gym compares against simple event-frame / voxel-persistence baselines on a deterministic synthetic event-motion benchmark. The paper's full-scale targets are recorded in `scoring/reference.json`: F3 improves over I3/V3 on M3ED semantic segmentation and M3ED/DSEC optical flow while remaining low-latency.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/reproduce.sh` or run a method that writes `outputs/<method>/{test,shift}_predictions.npz` with arrays `probs`, `labels`, and `input_positive_rate`. Then run `scripts/evaluate.sh <method names>`. Evaluation must read those artifacts only; it must not regenerate predictions or import method code.

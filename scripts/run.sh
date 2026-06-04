@@ -13,8 +13,6 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/baseline.sh voxel_persistence
+bash scripts/method.sh --epochs 18 --batch-size 16 --train-size 640 --test-size 240
+python validate.py --compare

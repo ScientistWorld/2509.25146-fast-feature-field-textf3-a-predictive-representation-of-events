@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-voxel_persistence}"
+python -m baseline.run_baseline --name "$NAME"
+bash scripts/evaluate.sh

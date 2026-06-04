@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "First end-to-end F3 reproduction smoke test: run voxel baseline, train scaled F3 on synthetic event-motion data, evaluate artifacts, and compare scores."

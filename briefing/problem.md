@@ -6,12 +6,12 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can sparse asynchronous event-camera streams be converted into a compact image-like representation that preserves enough local scene structure and motion to support future-event prediction and downstream robotic perception?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Event cameras have high dynamic range and microsecond timing, but their raw output is sparse, noisy, high-rate, and awkward for standard vision models. A good representation would make low-latency perception practical for robots operating under fast motion and difficult lighting.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system predicts future event occupancy from past events better than simple event-frame or voxel persistence baselines, remains calibrated under changed event rates/motions, and produces a fixed-size multi-channel image-like output usable by downstream tasks.

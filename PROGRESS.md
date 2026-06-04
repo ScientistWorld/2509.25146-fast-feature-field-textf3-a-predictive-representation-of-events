@@ -2,36 +2,27 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis and briefing are complete.
+- The method implementation contains the paper's F3 computation at reduced scale: hash-grid event coordinate encoding, temporal set pooling, local spatial smoothing, and a linear future-event predictor trained with class-weighted focal loss.
+- The evaluator is method-agnostic and reads saved prediction artifacts from `outputs/`; it does not import from `method/`.
+- `python validate.py --reference-only` passes after staging tracked source files.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced runtime scores yet. The first compute job will run the voxel-persistence baseline, train F3 on the synthetic benchmark, write `scoring/scores.json`, and compare against `scoring/reference.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first compute job to verify the end-to-end method path.
+- Inspect `scoring/scores.json`; if F3 does not beat the baseline on future-event AUPRC/F1 and calibration constraints, debug training or benchmark difficulty and resubmit.
+- If core claim is reached, expand with additional settings or stronger baselines.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The full paper datasets and downstream labels are large and not practical for the first pass; the initial gym uses a deterministic synthetic event-motion substitute.
+- The login node lacks numpy/torch, so runtime smoke tests must run through the scheduled container job.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Data scale: the paper trains/evaluates on M3ED, DSEC, and MVSEC event-camera datasets with downstream segmentation/flow/depth labels. This first reproduction uses a deterministic synthetic event-motion dataset because the full datasets and label pipelines are too large for a first compute pass.
+- Model/training scale: the paper trains F3 for 200 epochs at HD/VGA resolutions with a hash table of size `2^19`, 20 ms windows, and 32-channel smoothing. This reproduction keeps the same computational steps but uses 40x40 event windows, a smaller hash table, and fewer epochs for a quick verification job.

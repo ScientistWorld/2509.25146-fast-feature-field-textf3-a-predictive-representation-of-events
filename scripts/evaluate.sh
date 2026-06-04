@@ -26,5 +26,9 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+METHODS=("$@")
+if [ ${#METHODS[@]} -eq 0 ]; then
+  METHODS=(voxel_persistence f3)
+fi
+
+python -m eval.evaluate_predictions --methods "${METHODS[@]}" --scores scoring/scores.json
