@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Fresh corrected F3 run after audit fixes: paper-aligned focal weighting, no validation logit-bias calibration, stricter evaluator, coherent runnable reference targets."
+milestone: core_claim_plus
+notes: "Corrected no-calibration F3 run f20474c8-3a4 completed; F3 beats voxel persistence on standard and shifted synthetic event-motion splits, and validation passes."

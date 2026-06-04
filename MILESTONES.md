@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -19,3 +19,7 @@
 ### [2026-06-04 23:58] - core_claim
 - Continuation audit found that the prior `core_claim_plus` scores depended on validation logit-bias calibration and that the active focal-loss weighting differed from the paper text.
 - Fixed the active method path to remove calibration from prediction artifacts and align focal-loss weights with Eq. 10; submitting a fresh run before restoring the higher milestone.
+
+### [2026-06-05 00:08] - core_claim_plus
+- Job `f20474c8-3a4` completed the corrected no-calibration F3 run and `python validate.py --compare` passed in the compute container.
+- Restored `core_claim_plus`: F3 improved future-event AUPRC/F1 and Brier score over voxel persistence on both the standard synthetic motion split and the shifted event-rate split.
