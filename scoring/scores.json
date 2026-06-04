@@ -1,0 +1,48 @@
+{
+  "experiments": {
+    "synthetic_motion_prediction": {
+      "results": {
+        "voxel_persistence": {
+          "future_event_auprc": 0.05659989240481486,
+          "future_event_f1": 0.09808816558698057,
+          "brier_score": 0.06614098697900772,
+          "event_rate_abs_error": 0.0054897889494895935,
+          "best_threshold": 0.05,
+          "input_positive_rate": 0.04713866859674454,
+          "param_count_K": 0.0
+        },
+        "f3": {
+          "future_event_auprc": 0.2824022932227642,
+          "future_event_f1": 0.3636650181239634,
+          "brier_score": 0.1631108671426773,
+          "event_rate_abs_error": 0.34627947211265564,
+          "best_threshold": 0.65,
+          "input_positive_rate": 0.04713866859674454,
+          "param_count_K": 96.772
+        }
+      }
+    },
+    "synthetic_rate_shift": {
+      "results": {
+        "voxel_persistence": {
+          "future_event_auprc": 0.04950385179723681,
+          "future_event_f1": 0.07918554494388126,
+          "brier_score": 0.06505239754915237,
+          "event_rate_abs_error": 0.007614903151988983,
+          "best_threshold": 0.05,
+          "input_positive_rate": 0.046739257872104645,
+          "param_count_K": 0.0
+        },
+        "f3": {
+          "future_event_auprc": 0.20795357379667975,
+          "future_event_f1": 0.29169253408751233,
+          "brier_score": 0.1684972494840622,
+          "event_rate_abs_error": 0.3522818088531494,
+          "best_threshold": 0.65,
+          "input_positive_rate": 0.046739257872104645,
+          "param_count_K": 96.772
+        }
+      }
+    }
+  }
+}
