@@ -40,8 +40,8 @@ def make_loader(split: str, batch_size: int, size: int | None, shuffle: bool) ->
         SyntheticEventDataset(split, size=size),
         batch_size=batch_size,
         shuffle=shuffle,
-        num_workers=2,
-        pin_memory=torch.cuda.is_available(),
+        num_workers=0,
+        pin_memory=False,
     )
 
 

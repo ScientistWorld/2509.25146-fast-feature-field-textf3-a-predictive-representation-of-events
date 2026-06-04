@@ -13,8 +13,6 @@ from dataclasses import dataclass
 from typing import Dict, Tuple
 
 import numpy as np
-import torch
-from torch.utils.data import Dataset
 
 
 @dataclass(frozen=True)
@@ -85,7 +83,7 @@ def make_sample(index: int, split: str, spec: EventSpec = EventSpec()) -> Dict[s
     }
 
 
-class SyntheticEventDataset(Dataset):
+class SyntheticEventDataset:
     def __init__(self, split: str, spec: EventSpec = EventSpec(), size: int | None = None):
         if split not in SPLIT_SIZES:
             raise ValueError(f"unknown split {split!r}")
@@ -96,23 +94,27 @@ class SyntheticEventDataset(Dataset):
     def __len__(self) -> int:
         return self.size
 
-    def __getitem__(self, index: int) -> Dict[str, torch.Tensor]:
+    def __getitem__(self, index: int):
+        import torch
+
         sample = make_sample(index, self.split, self.spec)
         return {k: torch.from_numpy(v) for k, v in sample.items()}
 
 
 def save_split_npz(path: str, split: str, spec: EventSpec = EventSpec(), size: int | None = None) -> None:
-    dataset = SyntheticEventDataset(split, spec, size=size)
+    if split not in SPLIT_SIZES:
+        raise ValueError(f"unknown split {split!r}")
+    count = SPLIT_SIZES[split] if size is None else size
     past, future, flow = [], [], []
-    for idx in range(len(dataset)):
-        item = dataset[idx]
-        past.append(item["past"].numpy())
-        future.append(item["future"].numpy())
-        flow.append(item["flow"].numpy())
+    for idx in range(count):
+        item = make_sample(idx, split, spec)
+        past.append(item["past"])
+        future.append(item["future"])
+        flow.append(item["flow"])
     np.savez_compressed(path, past=np.stack(past), future=np.stack(future), flow=np.stack(flow))
 
 
-def event_coordinates(past: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+def event_coordinates(past) -> Tuple[object, object]:
     """Return flattened event coords (batch,t,y,x) and values for nonzero events."""
     coords = past.nonzero(as_tuple=False)
     values = past[coords[:, 0], coords[:, 1], coords[:, 2], coords[:, 3]]

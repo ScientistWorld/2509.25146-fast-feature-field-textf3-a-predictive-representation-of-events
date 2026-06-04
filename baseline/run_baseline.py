@@ -6,14 +6,14 @@ from pathlib import Path
 
 import numpy as np
 
-from data.synthetic_events import SyntheticEventDataset
+from data.synthetic_events import make_sample
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", choices=["event_frame", "voxel_persistence"], default="voxel_persistence")
     parser.add_argument("--output-dir", default=None)
-    parser.add_argument("--test-size", type=int, default=240)
+    parser.add_argument("--test-size", type=int, default=160)
     return parser.parse_args()
 
 
@@ -33,14 +33,14 @@ def main() -> None:
     output_dir = Path(args.output_dir or f"outputs/{args.name}")
     output_dir.mkdir(parents=True, exist_ok=True)
     for split in ("test", "shift"):
-        dataset = SyntheticEventDataset(split, size=args.test_size)
         probs, labels, flow, sparse = [], [], [], []
-        for item in dataset:
-            p = item["past"].numpy()
+        for index in range(args.test_size):
+            item = make_sample(index, split)
+            p = item["past"]
             probs.append(predict(p, args.name, item["future"].shape[0]))
-            labels.append(item["future"].numpy())
-            flow.append(item["flow"].numpy())
-            sparse.append(float(item["past"].float().mean()))
+            labels.append(item["future"])
+            flow.append(item["flow"])
+            sparse.append(float(item["past"].mean()))
         np.savez_compressed(
             output_dir / f"{split}_predictions.npz",
             probs=np.stack(probs),

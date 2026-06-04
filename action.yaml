@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "First end-to-end F3 reproduction smoke test: run voxel baseline, train scaled F3 on synthetic event-motion data, evaluate artifacts, and compare scores."
+notes: "Retry smoke test after reducing memory pressure: NumPy-only baseline, lazy torch data imports, no extra DataLoader workers, and smaller F3 training scale."
