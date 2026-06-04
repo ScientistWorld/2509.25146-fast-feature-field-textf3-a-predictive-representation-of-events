@@ -57,35 +57,12 @@ def evaluate_loss(model: FastFeatureField, loader: DataLoader, device: torch.dev
 
 
 @torch.no_grad()
-def calibrate_logit_bias(model: FastFeatureField, loader: DataLoader, device: torch.device) -> float:
-    """Find a scalar bias that matches validation event-rate after sigmoid."""
-    model.eval()
-    logits_chunks, label_chunks = [], []
-    for batch in loader:
-        logits_chunks.append(model(batch["past"].to(device)).detach().cpu())
-        label_chunks.append(batch["future"].detach().cpu())
-    logits = torch.cat(logits_chunks).reshape(-1)
-    labels = torch.cat(label_chunks).reshape(-1)
-    target_rate = labels.float().mean().clamp(1e-5, 1 - 1e-5)
-    lo, hi = -12.0, 12.0
-    for _ in range(50):
-        mid = (lo + hi) / 2.0
-        rate = torch.sigmoid(logits + mid).mean()
-        if rate > target_rate:
-            hi = mid
-        else:
-            lo = mid
-    return float((lo + hi) / 2.0)
-
-
-@torch.no_grad()
 def write_predictions(
     model: FastFeatureField,
     output_dir: Path,
     batch_size: int,
     test_size: int,
     device: torch.device,
-    logit_bias: float,
 ) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     for split, size in (("test", test_size), ("shift", test_size)):
@@ -94,7 +71,7 @@ def write_predictions(
         model.eval()
         for batch in loader:
             past = batch["past"].to(device)
-            logits = model(past) + logit_bias
+            logits = model(past)
             probs.append(torch.sigmoid(logits).cpu().numpy())
             labels.append(batch["future"].numpy())
             flows.append(batch["flow"].numpy())
@@ -141,13 +118,11 @@ def main() -> None:
 
     state = torch.load(args.checkpoint, map_location=device, weights_only=True)
     model.load_state_dict(state["model"])
-    logit_bias = calibrate_logit_bias(model, val_loader, device)
-    write_predictions(model, Path(args.output_dir), args.batch_size, args.test_size, device, logit_bias)
+    write_predictions(model, Path(args.output_dir), args.batch_size, args.test_size, device)
     metadata = {
         "method": "f3",
         "checkpoint": args.checkpoint,
         "best_val_loss": best_val,
-        "validation_logit_bias": logit_bias,
         "param_count": count_parameters(model),
         "device": str(device),
     }

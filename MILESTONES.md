@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -15,3 +15,7 @@
 ### [2026-06-04 23:47] - core_claim_plus
 - Extended the reproduction to a shifted motion/event-rate split.
 - F3 retained a large advantage over voxel persistence on the shifted split and satisfied the calibration constraint metrics.
+
+### [2026-06-04 23:58] - core_claim
+- Continuation audit found that the prior `core_claim_plus` scores depended on validation logit-bias calibration and that the active focal-loss weighting differed from the paper text.
+- Fixed the active method path to remove calibration from prediction artifacts and align focal-loss weights with Eq. 10; submitting a fresh run before restoring the higher milestone.

@@ -88,10 +88,12 @@ def main() -> None:
             method_dir = outputs_root / method
             pred_file = method_dir / f"{split}_predictions.npz"
             if not pred_file.exists():
-                continue
+                raise FileNotFoundError(f"Missing requested artifact: {pred_file}")
             result = metrics_for(pred_file)
             result["param_count_K"] = read_param_count(method_dir) / 1000.0
             scores["experiments"][experiment]["results"][method] = result
+    if not any(exp["results"] for exp in scores["experiments"].values()):
+        raise RuntimeError("No evaluation results were produced")
     Path(args.scores).parent.mkdir(parents=True, exist_ok=True)
     with open(args.scores, "w", encoding="utf-8") as f:
         json.dump(scores, f, indent=2)

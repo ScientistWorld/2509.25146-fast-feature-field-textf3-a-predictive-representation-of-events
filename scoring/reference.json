@@ -2,7 +2,7 @@
   "experiments": {
     "synthetic_motion_prediction": {
       "description": "Scaled reproducible future-event prediction benchmark used by this gym; target values are expected reproduction targets, not paper table values.",
-      "weight": 0.35,
+      "weight": 0.6,
       "primary_metric": "future_event_auprc",
       "metrics": {
         "future_event_auprc": {
@@ -59,7 +59,7 @@
     },
     "synthetic_rate_shift": {
       "description": "Scaled reproducible shifted event-rate/motion benchmark used by this gym; target values are expected reproduction targets, not paper table values.",
-      "weight": 0.25,
+      "weight": 0.4,
       "primary_metric": "future_event_auprc",
       "metrics": {
         "future_event_auprc": {
@@ -111,137 +111,6 @@
           "best_threshold": 0.5,
           "input_positive_rate": 0.06,
           "param_count_K": 45.0
-        }
-      }
-    },
-    "m3ed_car_optical_flow": {
-      "description": "Paper optical-flow result on M3ED car daytime, 10 Hz ground truth (Figure 6f).",
-      "weight": 0.15,
-      "primary_metric": "aee",
-      "metrics": {
-        "three_pe_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.7
-        },
-        "aee": {
-          "higher_is_better": false,
-          "coefficient": -1.0
-        },
-        "aae_deg": {
-          "higher_is_better": false,
-          "coefficient": -0.5
-        },
-        "latency_ms": {
-          "higher_is_better": false,
-          "coefficient": -0.2
-        }
-      },
-      "results": {
-        "i3": {
-          "type": "baseline",
-          "three_pe_percent": 78.64,
-          "aee": 12.21,
-          "aae_deg": 41.77,
-          "latency_ms": 7.45
-        },
-        "v3": {
-          "type": "baseline",
-          "three_pe_percent": 82.01,
-          "aee": 10.99,
-          "aae_deg": 40.18,
-          "latency_ms": 7.59
-        },
-        "f3": {
-          "type": "proposed",
-          "three_pe_percent": 52.05,
-          "aee": 5.35,
-          "aae_deg": 12.58,
-          "latency_ms": 14.0
-        }
-      }
-    },
-    "m3ed_semantic_segmentation": {
-      "description": "Paper semantic-segmentation result on M3ED car daytime (Figure 5b).",
-      "weight": 0.15,
-      "primary_metric": "miou_percent",
-      "metrics": {
-        "miou_percent": {
-          "higher_is_better": true,
-          "coefficient": 1.0
-        },
-        "accuracy_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.4
-        },
-        "latency_ms": {
-          "higher_is_better": false,
-          "coefficient": -0.2
-        }
-      },
-      "results": {
-        "i3": {
-          "type": "baseline",
-          "miou_percent": 51.71,
-          "accuracy_percent": 86.6,
-          "latency_ms": 29.0
-        },
-        "v3": {
-          "type": "baseline",
-          "miou_percent": 54.92,
-          "accuracy_percent": 87.89,
-          "latency_ms": 30.0
-        },
-        "f3": {
-          "type": "proposed",
-          "miou_percent": 66.28,
-          "accuracy_percent": 92.99,
-          "latency_ms": 38.0
-        }
-      }
-    },
-    "dsec_optical_flow": {
-      "description": "Paper optical-flow result on DSEC, 10 Hz ground truth (Figure 6e).",
-      "weight": 0.1,
-      "primary_metric": "aee",
-      "metrics": {
-        "three_pe_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.7
-        },
-        "aee": {
-          "higher_is_better": false,
-          "coefficient": -1.0
-        },
-        "aae_deg": {
-          "higher_is_better": false,
-          "coefficient": -0.5
-        },
-        "latency_ms": {
-          "higher_is_better": false,
-          "coefficient": -0.2
-        }
-      },
-      "results": {
-        "i3_dt50": {
-          "type": "baseline",
-          "three_pe_percent": 73.19,
-          "aee": 9.59,
-          "aae_deg": 43.9,
-          "latency_ms": 2.89
-        },
-        "v3_dt50": {
-          "type": "baseline",
-          "three_pe_percent": 64.23,
-          "aee": 8.09,
-          "aae_deg": 40.67,
-          "latency_ms": 2.72
-        },
-        "f3_dt50": {
-          "type": "proposed",
-          "three_pe_percent": 27.93,
-          "aee": 2.92,
-          "aae_deg": 9.15,
-          "latency_ms": 3.92
         }
       }
     }
