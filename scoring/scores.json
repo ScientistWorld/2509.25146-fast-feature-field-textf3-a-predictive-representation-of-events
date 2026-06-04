@@ -12,11 +12,11 @@
           "param_count_K": 0.0
         },
         "f3": {
-          "future_event_auprc": 0.35740067032241024,
-          "future_event_f1": 0.4068178116068652,
-          "brier_score": 0.03896971046924591,
-          "event_rate_abs_error": 0.0002197474241256714,
-          "best_threshold": 0.1,
+          "future_event_auprc": 0.2786510368921809,
+          "future_event_f1": 0.3643709413908828,
+          "brier_score": 0.039718955755233765,
+          "event_rate_abs_error": 0.03342417627573013,
+          "best_threshold": 0.175,
           "input_positive_rate": 0.04735090956091881,
           "param_count_K": 96.772
         }
@@ -34,11 +34,11 @@
           "param_count_K": 0.0
         },
         "f3": {
-          "future_event_auprc": 0.27848549327680183,
-          "future_event_f1": 0.343552736171075,
-          "brier_score": 0.0373120941221714,
-          "event_rate_abs_error": 0.003147657960653305,
-          "best_threshold": 0.1,
+          "future_event_auprc": 0.205642605534745,
+          "future_event_f1": 0.2985542348464413,
+          "brier_score": 0.03869035094976425,
+          "event_rate_abs_error": 0.03821970894932747,
+          "best_threshold": 0.175,
           "input_positive_rate": 0.04632291942834854,
           "param_count_K": 96.772
         }
