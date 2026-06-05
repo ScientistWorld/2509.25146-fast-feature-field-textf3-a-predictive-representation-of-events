@@ -19,4 +19,4 @@
 - `python validate.py --compare` passed, including import separation and evaluator artifact-consumption checks.
 
 ## Stop Justification
-- Completed at `core_claim_plus`. Higher milestones would require reproducing the paper's downstream semantic segmentation, optical flow, stereo/depth, or paper-scale dataset experiments, which are not implemented in this synthetic first-pass gym.
+- Completed at milestone `core_claim_plus`.
