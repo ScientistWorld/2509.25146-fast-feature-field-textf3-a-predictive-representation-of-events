@@ -1,0 +1,59 @@
+{
+  "slice": "train",
+  "experiments": {
+    "synthetic_motion_prediction": {
+      "slice": "train",
+      "results": {
+        "f3": {
+          "future_event_auprc": 0.27936581153521517,
+          "future_event_f1": 0.3657830767449936,
+          "brier_score": 0.04016229510307312,
+          "event_rate_abs_error": 0.03323233127593994,
+          "temporal_rate_mae": 0.033232346177101135,
+          "centroid_epe_px": 3.6218866079394463,
+          "best_threshold": 0.175,
+          "input_positive_rate": 0.04774218797683716,
+          "param_count_K": 96.772
+        },
+        "voxel_persistence": {
+          "future_event_auprc": 0.0566842860999841,
+          "future_event_f1": 0.09783149858936771,
+          "brier_score": 0.06723084300756454,
+          "event_rate_abs_error": 0.005113918334245682,
+          "temporal_rate_mae": 0.00598025880753994,
+          "centroid_epe_px": 2.8931396112081784,
+          "best_threshold": 0.05,
+          "input_positive_rate": 0.04774218797683716,
+          "param_count_K": 0.0
+        }
+      }
+    },
+    "synthetic_rate_shift": {
+      "slice": "train",
+      "results": {
+        "f3": {
+          "future_event_auprc": 0.20172990094340779,
+          "future_event_f1": 0.29407621168397374,
+          "brier_score": 0.038709741085767746,
+          "event_rate_abs_error": 0.03878523036837578,
+          "temporal_rate_mae": 0.038785241544246674,
+          "centroid_epe_px": 3.9487721506919606,
+          "best_threshold": 0.175,
+          "input_positive_rate": 0.046390630304813385,
+          "param_count_K": 96.772
+        },
+        "voxel_persistence": {
+          "future_event_auprc": 0.049044302918947236,
+          "future_event_f1": 0.0774731300723843,
+          "brier_score": 0.06453408300876617,
+          "event_rate_abs_error": 0.007836494594812393,
+          "temporal_rate_mae": 0.008601990528404713,
+          "centroid_epe_px": 3.653498213047094,
+          "best_threshold": 0.05,
+          "input_positive_rate": 0.046390630304813385,
+          "param_count_K": 0.0
+        }
+      }
+    }
+  }
+}
