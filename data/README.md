@@ -1,15 +1,25 @@
-# Synthetic Event-Motion Dataset
+# Synthetic Event Dataset
 
-Generate data with:
+The standard benchmark is generated deterministically on demand by
+`data/synthetic_events.py`; no external files are required. The PyTorch dataset
+used by `method/train_f3.py` and the NumPy sample generator used by
+`baseline/run_baseline.py` share the same sample function and split seeds.
+
+The standard splits are:
+
+- `train`: 640 samples
+- `val`: 160 samples
+- `test`: 240 samples
+- `shift`: 240 samples with faster motion statistics
+
+Each sample contains:
+
+- `past`: binary past event volume `[past_bins, height, width]`
+- `future`: binary future event occupancy `[future_bins, height, width]`
+- `flow`: mean latent line velocity, retained for analysis
+
+The older JSON generator is kept for compatibility experiments:
 
 ```bash
 python data/generate_synthetic_events.py --output data/synthetic_event_motion
 ```
-
-Each split contains JSON samples with:
-
-- `past_events`: event list with columns `t, y, x, polarity`.
-- `past_voxel`: signed voxel grid `[past_bins, height, width]`.
-- `future_event_grid`: binary future occupancy `[future_bins, height, width]`.
-- `flow`: endpoint displacement field `[height, width, 2]` in `(dx, dy)` order.
-- `flow_mask`: pixels used for endpoint-error evaluation.

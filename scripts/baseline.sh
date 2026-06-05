@@ -19,4 +19,4 @@ cd /home/user
 
 NAME="${1:-voxel_persistence}"
 python -m baseline.run_baseline --name "$NAME"
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh "$NAME"

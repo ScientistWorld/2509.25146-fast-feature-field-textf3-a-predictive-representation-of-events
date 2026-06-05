@@ -34,6 +34,8 @@
 - The current workspace validation was rerun on 2026-06-04 after the packaging audit; both `python validate.py` and `python validate.py --compare` pass.
 - Continuation audit on 2026-06-04 found the method implementation and eval separation structurally sound. `scripts/evaluate.sh` requires the container environment because NumPy is not installed on the login node; prior compute logs confirm it runs successfully inside the container.
 - Continuation audit also found and fixed three integrity issues: the active README documented a different trainer than `scripts/method.sh`, requested methods with missing artifacts were silently skipped by evaluation, and `reference.json` listed paper-scale experiments that this gym cannot evaluate.
+- Final packaging audit fixed `scripts/baseline.sh` so a fresh baseline run evaluates only its own artifact instead of depending on stale F3 outputs. `scripts/run.sh` and `scripts/reproduce.sh` now clean the standard generated outputs before reproducing them.
+- Added `centroid_epe_px` to the evaluator as a structure/motion-sensitive constraint metric. A fresh container job is needed to populate this metric in `scoring/scores.json`.
 
 ## Deviations from Paper
 

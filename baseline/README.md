@@ -1,13 +1,16 @@
 # Event Frame/Voxel Baseline
 
-Run after generating the dataset:
+Run the scored voxel-persistence baseline:
 
 ```bash
-python baseline/event_frame_voxel_baseline.py \
-  --dataset data/synthetic_event_motion \
-  --split test \
-  --output outputs/event_frame_voxel_baseline
+python -m baseline.run_baseline --name voxel_persistence
+bash scripts/evaluate.sh voxel_persistence
 ```
 
-The baseline writes `outputs/event_frame_voxel_baseline/predictions/<sample_id>.json`.
-Each prediction contains `future_event_prob` and `flow`.
+The baseline writes `outputs/voxel_persistence/{test,shift}_predictions.npz`
+plus `metadata.json`. It predicts future event occupancy by repeating recent
+past event voxels, matching the paper's simple voxel-grid baseline family at
+the reduced benchmark scale.
+
+`event_frame` is also available in `baseline.run_baseline` for quick ablations,
+but the standard reproduction uses `voxel_persistence`.

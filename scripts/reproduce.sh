@@ -18,5 +18,6 @@ set -e
 
 cd /home/user
 
+rm -rf outputs/voxel_persistence outputs/f3
 bash scripts/baseline.sh voxel_persistence
 bash scripts/method.sh

@@ -13,6 +13,7 @@ set -e
 
 cd /home/user
 
+rm -rf outputs/voxel_persistence outputs/f3
 bash scripts/baseline.sh voxel_persistence
 bash scripts/method.sh --epochs 18 --batch-size 16 --train-size 640 --test-size 240
 python validate.py --compare

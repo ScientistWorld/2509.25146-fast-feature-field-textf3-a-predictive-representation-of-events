@@ -43,6 +43,36 @@ def best_f1(labels: np.ndarray, scores: np.ndarray) -> tuple[float, float]:
     return best
 
 
+def centroid_endpoint_error(labels: np.ndarray, scores: np.ndarray) -> float:
+    """Mean distance between predicted and true future event centroids.
+
+    This measures whether predicted future occupancy is in the right place over
+    the future bins, giving the synthetic benchmark an explicit structure and
+    motion-sensitive metric rather than only thresholded voxel classification.
+    """
+    labels = labels.astype(np.float32)
+    scores = np.clip(scores.astype(np.float32), 0.0, 1.0)
+    _, _, height, width = labels.shape
+    yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)
+    distances: list[float] = []
+    for label_seq, score_seq in zip(labels, scores):
+        for label_frame, score_frame in zip(label_seq, score_seq):
+            label_mass = float(label_frame.sum())
+            score_mass = float(score_frame.sum())
+            if label_mass <= 1e-6:
+                continue
+            label_y = float((label_frame * yy).sum() / label_mass)
+            label_x = float((label_frame * xx).sum() / label_mass)
+            if score_mass <= 1e-6:
+                score_y = (height - 1) / 2.0
+                score_x = (width - 1) / 2.0
+            else:
+                score_y = float((score_frame * yy).sum() / score_mass)
+                score_x = float((score_frame * xx).sum() / score_mass)
+            distances.append(float(np.hypot(score_y - label_y, score_x - label_x)))
+    return float(np.mean(distances)) if distances else float("nan")
+
+
 def metrics_for(path: Path) -> dict[str, float]:
     data = np.load(path)
     probs = np.clip(data["probs"].astype(np.float32), 0.0, 1.0)
@@ -57,6 +87,7 @@ def metrics_for(path: Path) -> dict[str, float]:
         "future_event_f1": f1,
         "brier_score": brier,
         "event_rate_abs_error": event_rate_error,
+        "centroid_epe_px": centroid_endpoint_error(labels, probs),
         "best_threshold": threshold,
         "input_positive_rate": input_positive_rate,
     }

@@ -8,6 +8,7 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 - Future event F1: best thresholded F1 over a fixed threshold grid; higher is better.
 - Brier score: mean squared error between predicted event probability and binary future occupancy; lower is better.
 - Event-rate absolute error: absolute difference between predicted and observed positive voxel rates; lower is better and checks calibration under sparsity.
+- Centroid EPE: average pixel distance between predicted and true future event centroids over future bins; lower is better and checks whether future structure/motion is localized correctly.
 - Parameter count: trainable parameters in thousands; lower is better as a resource constraint.
 
 ## Baselines and Targets
