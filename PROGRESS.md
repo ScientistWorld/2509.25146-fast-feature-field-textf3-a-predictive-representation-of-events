@@ -37,6 +37,7 @@
 - Final packaging audit fixed `scripts/baseline.sh` so a fresh baseline run evaluates only its own artifact instead of depending on stale F3 outputs. `scripts/run.sh` and `scripts/reproduce.sh` now clean the standard generated outputs before reproducing them.
 - Added `centroid_epe_px` to the evaluator as a structure/motion-sensitive constraint metric. Job `5413d75a-dd2` regenerated `scoring/scores.json` with this metric and passed `python validate.py --compare`.
 - Continuation audit on 2026-06-05 confirmed the stale `scores.json` issue; job `5413d75a-dd2` fixed it by rerunning the current scripts in the container.
+- Train/test gym split scoring was run in job `2bec522c-766`; it produced complete `scoring/scores_train.json` and `scoring/scores_test.json` for both F3 and voxel persistence across the standard and shifted synthetic experiments. The split scores are comparable but non-identical, and `param_count_K` was reweighted so it remains a model-size constraint without dominating the prediction-quality metrics.
 
 ## Deviations from Paper
 

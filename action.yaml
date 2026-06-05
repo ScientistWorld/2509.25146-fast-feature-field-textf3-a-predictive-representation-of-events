@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
+milestone: core_claim_plus
 notes: "Deterministic half-split over saved prediction artifacts; 36 train metrics, 36 test metrics across 2 experiments x 2 methods; train/test gaps are small to moderate and non-identical; reweighted param_count_K constraint to avoid model-size domination while preserving it as a penalty."
