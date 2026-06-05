@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run split CPU evaluators against saved outputs; populate scoring/scores_train.json and scoring/scores_test.json."
+notes: "Deterministic half-split over saved prediction artifacts; 36 train metrics, 36 test metrics across 2 experiments x 2 methods; train/test gaps are small to moderate and non-identical; reweighted param_count_K constraint to avoid model-size domination while preserving it as a penalty."

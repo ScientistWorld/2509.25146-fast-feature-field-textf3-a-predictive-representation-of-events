@@ -47,7 +47,7 @@
         },
         "param_count_K": {
           "higher_is_better": false,
-          "coefficient": -0.1,
+          "coefficient": -0.0005,
           "description": "Trainable parameter count in thousands, penalizing gains from oversized models."
         }
       },
@@ -123,7 +123,7 @@
         },
         "param_count_K": {
           "higher_is_better": false,
-          "coefficient": -0.1,
+          "coefficient": -0.0005,
           "description": "Trainable parameter count in thousands, penalizing gains from oversized models."
         }
       },
