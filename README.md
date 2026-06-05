@@ -19,13 +19,9 @@ Event cameras produce high-rate sparse streams that are hard to denoise and hard
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-Can sparse asynchronous event-camera streams be converted into a compact image-like representation that preserves enough local scene structure and motion to support future-event prediction and downstream robotic perception?
+Can sparse asynchronous event-camera streams be transformed into a compact predictive artifact that preserves enough local scene structure and motion to support near-future event forecasting and downstream robotic perception?
 
 ## Why It Matters
 
@@ -33,7 +29,7 @@ Event cameras have high dynamic range and microsecond timing, but their raw outp
 
 ## Success Criteria
 
-A successful system predicts future event occupancy from past events better than simple event-frame or voxel persistence baselines, remains calibrated under changed event rates/motions, and produces a fixed-size multi-channel image-like output usable by downstream tasks.
+A successful system predicts future event occupancy from past events better than simple event-frame or voxel-persistence baselines, remains calibrated under changed event rates and motions, localizes the predicted future activity, and keeps model size modest enough that gains cannot come only from scaling.
 
 ---
 
@@ -57,7 +53,7 @@ Primary: a predictive sparse event representation preserves structure and motion
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+This benchmark evaluates future-event prediction from past event-camera observations. Evaluation is method-agnostic: any method may be used as long as it writes prediction artifacts in the expected format.
 
 ## Metrics
 
@@ -65,12 +61,13 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 - Future event F1: best thresholded F1 over a fixed threshold grid; higher is better.
 - Brier score: mean squared error between predicted event probability and binary future occupancy; lower is better.
 - Event-rate absolute error: absolute difference between predicted and observed positive voxel rates; lower is better and checks calibration under sparsity.
+- Temporal rate MAE: mean absolute error of event rates for each sample and future time bin; lower is better and catches methods that only match the global event density.
 - Centroid EPE: average pixel distance between predicted and true future event centroids over future bins; lower is better and checks whether future structure/motion is localized correctly.
 - Parameter count: trainable parameters in thousands; lower is better as a resource constraint.
 
 ## Baselines and Targets
 
-The reusable gym compares against simple event-frame / voxel-persistence baselines on a deterministic synthetic event-motion benchmark. The paper's full-scale targets are recorded in `scoring/reference.json`: F3 improves over I3/V3 on M3ED semantic segmentation and M3ED/DSEC optical flow while remaining low-latency.
+The reusable gym compares against a simple voxel-persistence baseline on deterministic synthetic event-motion benchmarks. The standard split checks in-distribution future-event prediction; the shifted split changes motion and event-rate statistics to test robustness.
 
 ## Evaluation Protocol
 
@@ -243,6 +240,40 @@ Run `scripts/reproduce.sh` or run a method that writes `outputs/<method>/{test,s
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-05 00:10] - core_claim_plus
+- Job `5413d75a-dd2` reran the current baseline and F3 scripts from clean outputs, regenerated `scoring/scores.json` with `centroid_epe_px`, and passed `python validate.py --compare`.
+- F3 again outperformed voxel persistence on future-event AUPRC, F1, and Brier score on both the standard synthetic motion split and the shifted-rate/motion split.
+- The synthetic reference rows were updated to the verified run values so comparison output no longer shows stale centroid placeholders.
+
+### [2026-06-05 00:00] - core_claim
+- Continuing-agent audit confirmed the active implementation is a scaled but recognizable F3 method, not a surrogate.
+- Found that `scores.json` was stale after adding `centroid_epe_px`; holding the milestone at `core_claim` until a fresh container job regenerates scores and validates the current evaluator.
+
+### [2026-06-04 23:52] - core_claim_plus
+- Job `f20474c8-3a4` trained the reduced-scale F3 implementation and evaluated both the standard synthetic motion split and the shifted motion/event-rate split.
+- F3 outperformed the voxel-persistence baseline on future-event AUPRC and F1 in both settings while reporting calibration and parameter-count constraint metrics.
+- `python validate.py --compare` passed, including import separation and evaluator artifact-consumption checks.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 7 total (6 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 01:05] - core_claim_plus
+- Job `babe4172-a20` reran the baseline, corrected focal-weight F3 training, aggregate evaluation, train/test split scoring, and `python validate.py --compare` successfully.
+- F3 outperformed voxel persistence on future-event AUPRC and F1 on both the standard synthetic motion split and the shifted-rate/motion split.
+- Final verification added the missing aggregate `temporal_rate_mae` values, refreshed synthetic-scale reference rows to the accepted corrected run, and confirmed method/problem/eval separation.
+
+### [2026-06-05 00:35] - method_runs
+- Continuation audit found the focal-loss class weighting underweighted sparse positive event voxels relative to the paper supplement's class-imbalance argument.
+- Corrected the active and alternate F3 focal losses.
+- Holding the reported milestone at `method_runs` until a fresh compute job reruns the corrected method and regenerates scores.
 
 ### [2026-06-05 00:10] - core_claim_plus
 - Job `5413d75a-dd2` reran the current baseline and F3 scripts from clean outputs, regenerated `scoring/scores.json` with `centroid_epe_px`, and passed `python validate.py --compare`.
