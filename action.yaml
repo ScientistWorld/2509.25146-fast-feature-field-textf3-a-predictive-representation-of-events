@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: core_claim_plus
-notes: "Fresh smoke reproduction after adding centroid_epe_px and fixing baseline.sh to avoid stale F3 artifacts. Runs baseline, trains F3, evaluates both splits, and validates."
+milestone: core_claim
+notes: "Continuation audit found stale scores after adding centroid_epe_px. Run a fresh baseline + F3 smoke reproduction, evaluate both splits with the current metric set, and validate."

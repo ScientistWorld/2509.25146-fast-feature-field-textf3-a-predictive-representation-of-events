@@ -11,7 +11,7 @@
 
 ## Results
 
-- Current milestone: `core_claim_plus`.
+- Current milestone: `core_claim` after the 2026-06-05 continuation reset. The active F3 implementation passed audit as a real scaled implementation, but `scores.json` is stale relative to the current evaluator because it does not yet include `centroid_epe_px`.
 - Corrected final results from job `f20474c8-3a4`:
   - `synthetic_motion_prediction`: voxel persistence AUPRC `0.0555`, F1 `0.0943`, Brier `0.0667`; F3 AUPRC `0.2787`, F1 `0.3644`, Brier `0.0397`.
   - `synthetic_rate_shift`: voxel persistence AUPRC `0.0489`, F1 `0.0769`, Brier `0.0646`; F3 AUPRC `0.2056`, F1 `0.2986`, Brier `0.0387`.
@@ -36,9 +36,11 @@
 - Continuation audit also found and fixed three integrity issues: the active README documented a different trainer than `scripts/method.sh`, requested methods with missing artifacts were silently skipped by evaluation, and `reference.json` listed paper-scale experiments that this gym cannot evaluate.
 - Final packaging audit fixed `scripts/baseline.sh` so a fresh baseline run evaluates only its own artifact instead of depending on stale F3 outputs. `scripts/run.sh` and `scripts/reproduce.sh` now clean the standard generated outputs before reproducing them.
 - Added `centroid_epe_px` to the evaluator as a structure/motion-sensitive constraint metric. A fresh container job is needed to populate this metric in `scoring/scores.json`.
+- Continuation audit on 2026-06-05 confirmed the stale `scores.json` issue and held the milestone at `core_claim` pending a fresh container run of the current scripts.
 
 ## Deviations from Paper
 
 - Data scale: the paper trains/evaluates on M3ED, DSEC, and MVSEC event-camera datasets with downstream segmentation/flow/depth labels. This first reproduction uses a deterministic synthetic event-motion dataset because the full datasets and label pipelines are too large for a first compute pass.
+- Reference scale: the current benchmark reference rows are documented synthetic-scale targets rather than direct paper table values, so this gym should not be claimed above `core_claim_plus` without adding real paper downstream experiments.
 - Model/training scale: the paper trains F3 for 200 epochs at HD/VGA resolutions with a hash table of size `2^19`, 20 ms windows, and 32-channel smoothing. This reproduction keeps the same computational steps but uses 40x40 event windows, a smaller hash table, 640 training sequences, 240 evaluation sequences per split, and 18 epochs.
 - Probability calibration: the previous pass applied a scalar validation bias. This has been removed from `method/train_f3.py` because it is not part of the paper's described F3 method.
