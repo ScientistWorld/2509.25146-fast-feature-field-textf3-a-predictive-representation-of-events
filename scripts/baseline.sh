@@ -15,7 +15,8 @@
 
 set -e
 
-cd /home/user
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
 
 NAME="${1:-voxel_persistence}"
 python -m baseline.run_baseline --name "$NAME"

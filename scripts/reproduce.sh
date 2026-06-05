@@ -16,7 +16,8 @@
 
 set -e
 
-cd /home/user
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
 
 rm -rf outputs/voxel_persistence outputs/f3
 bash scripts/baseline.sh voxel_persistence

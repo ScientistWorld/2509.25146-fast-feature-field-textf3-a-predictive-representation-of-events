@@ -18,7 +18,8 @@
 
 set -e
 
-cd /home/user
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
 
 mkdir -p data/downloads
 echo "No external downloads are required; the scaled event benchmark is generated deterministically by data/synthetic_events.py."
