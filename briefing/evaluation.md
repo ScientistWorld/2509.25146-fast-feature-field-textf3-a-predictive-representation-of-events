@@ -1,6 +1,6 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+This benchmark evaluates future-event prediction from past event-camera observations. Evaluation is method-agnostic: any method may be used as long as it writes prediction artifacts in the expected format.
 
 ## Metrics
 
@@ -8,12 +8,13 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 - Future event F1: best thresholded F1 over a fixed threshold grid; higher is better.
 - Brier score: mean squared error between predicted event probability and binary future occupancy; lower is better.
 - Event-rate absolute error: absolute difference between predicted and observed positive voxel rates; lower is better and checks calibration under sparsity.
+- Temporal rate MAE: mean absolute error of event rates for each sample and future time bin; lower is better and catches methods that only match the global event density.
 - Centroid EPE: average pixel distance between predicted and true future event centroids over future bins; lower is better and checks whether future structure/motion is localized correctly.
 - Parameter count: trainable parameters in thousands; lower is better as a resource constraint.
 
 ## Baselines and Targets
 
-The reusable gym compares against simple event-frame / voxel-persistence baselines on a deterministic synthetic event-motion benchmark. The paper's full-scale targets are recorded in `scoring/reference.json`: F3 improves over I3/V3 on M3ED semantic segmentation and M3ED/DSEC optical flow while remaining low-latency.
+The reusable gym compares against a simple voxel-persistence baseline on deterministic synthetic event-motion benchmarks. The standard split checks in-distribution future-event prediction; the shifted split changes motion and event-rate statistics to test robustness.
 
 ## Evaluation Protocol
 

@@ -73,6 +73,14 @@ def centroid_endpoint_error(labels: np.ndarray, scores: np.ndarray) -> float:
     return float(np.mean(distances)) if distances else float("nan")
 
 
+def temporal_rate_mae(labels: np.ndarray, scores: np.ndarray) -> float:
+    labels = labels.astype(np.float32)
+    scores = np.clip(scores.astype(np.float32), 0.0, 1.0)
+    true_rates = labels.mean(axis=(2, 3))
+    predicted_rates = scores.mean(axis=(2, 3))
+    return float(np.mean(np.abs(predicted_rates - true_rates)))
+
+
 def metrics_for(path: Path) -> dict[str, float]:
     data = np.load(path)
     probs = np.clip(data["probs"].astype(np.float32), 0.0, 1.0)
@@ -87,6 +95,7 @@ def metrics_for(path: Path) -> dict[str, float]:
         "future_event_f1": f1,
         "brier_score": brier,
         "event_rate_abs_error": event_rate_error,
+        "temporal_rate_mae": temporal_rate_mae(labels, probs),
         "centroid_epe_px": centroid_endpoint_error(labels, probs),
         "best_threshold": threshold,
         "input_positive_rate": input_positive_rate,
