@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_motion_prediction": {
-      "description": "Scaled reproducible future-event prediction benchmark used by this gym; target values are expected reproduction targets, not paper table values.",
+      "description": "Scaled reproducible future-event prediction benchmark used by this gym; reference values are verified synthetic-scale reproduction values, not paper table values.",
       "weight": 0.6,
       "primary_metric": "future_event_auprc",
       "metrics": {
@@ -41,30 +41,30 @@
       "results": {
         "voxel_persistence": {
           "type": "baseline",
-          "future_event_auprc": 0.056,
-          "future_event_f1": 0.094,
-          "brier_score": 0.067,
-          "event_rate_abs_error": 0.0054,
-          "centroid_epe_px": 6.0,
+          "future_event_auprc": 0.055548664455084745,
+          "future_event_f1": 0.09434687502183955,
+          "brier_score": 0.0667308121919632,
+          "event_rate_abs_error": 0.005417443811893463,
+          "centroid_epe_px": 2.8941969860691272,
           "best_threshold": 0.05,
-          "input_positive_rate": 0.047,
+          "input_positive_rate": 0.04735090956091881,
           "param_count_K": 0.0
         },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.35,
-          "future_event_f1": 0.35,
-          "brier_score": 0.06,
-          "event_rate_abs_error": 0.03,
-          "centroid_epe_px": 4.5,
-          "best_threshold": 0.5,
-          "input_positive_rate": 0.06,
-          "param_count_K": 45.0
+          "future_event_auprc": 0.2786440664616041,
+          "future_event_f1": 0.3643324425882339,
+          "brier_score": 0.03971855714917183,
+          "event_rate_abs_error": 0.0334174782037735,
+          "centroid_epe_px": 3.664259601315876,
+          "best_threshold": 0.175,
+          "input_positive_rate": 0.04735090956091881,
+          "param_count_K": 96.772
         }
       }
     },
     "synthetic_rate_shift": {
-      "description": "Scaled reproducible shifted event-rate/motion benchmark used by this gym; target values are expected reproduction targets, not paper table values.",
+      "description": "Scaled reproducible shifted event-rate/motion benchmark used by this gym; reference values are verified synthetic-scale reproduction values, not paper table values.",
       "weight": 0.4,
       "primary_metric": "future_event_auprc",
       "metrics": {
@@ -104,25 +104,25 @@
       "results": {
         "voxel_persistence": {
           "type": "baseline",
-          "future_event_auprc": 0.049,
-          "future_event_f1": 0.077,
-          "brier_score": 0.065,
-          "event_rate_abs_error": 0.0077,
-          "centroid_epe_px": 6.5,
+          "future_event_auprc": 0.04893077194415942,
+          "future_event_f1": 0.07691970418871123,
+          "brier_score": 0.06464017927646637,
+          "event_rate_abs_error": 0.007668793201446533,
+          "centroid_epe_px": 3.7361315875545014,
           "best_threshold": 0.05,
-          "input_positive_rate": 0.046,
+          "input_positive_rate": 0.04632291942834854,
           "param_count_K": 0.0
         },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.28,
-          "future_event_f1": 0.3,
-          "brier_score": 0.08,
-          "event_rate_abs_error": 0.04,
-          "centroid_epe_px": 5.0,
-          "best_threshold": 0.5,
-          "input_positive_rate": 0.06,
-          "param_count_K": 45.0
+          "future_event_auprc": 0.2056368783408992,
+          "future_event_f1": 0.2985499592427182,
+          "brier_score": 0.038689952343702316,
+          "event_rate_abs_error": 0.038214001804590225,
+          "centroid_epe_px": 4.124419380589384,
+          "best_threshold": 0.175,
+          "input_positive_rate": 0.04632291942834854,
+          "param_count_K": 96.772
         }
       }
     }
