@@ -13,13 +13,7 @@ This is the path used by `scripts/method.sh`. It writes prediction artifacts to
 `outputs/f3/{test,shift}_predictions.npz` and metadata to
 `outputs/f3/metadata.json`.
 
-There is also a lower-level sparse-coordinate smoke-test trainer:
-
-```bash
-python -m method.train --steps 100 --batch-size 8
-```
-
-Both implementations use the same F3 ingredients: multi-resolution hash
+The implementation uses the F3 ingredients described by the paper: multi-resolution hash
 encoding of event coordinates, temporal sum pooling, local spatial smoothing,
 and a linear future-event prediction head.
 

@@ -2,6 +2,7 @@
   "experiments": {
     "synthetic_motion_prediction": {
       "description": "Scaled reproducible future-event prediction benchmark used by this gym; reference values are verified synthetic-scale reproduction values, not paper table values.",
+      "notes": "The paper reports downstream results on M3ED, DSEC, and MVSEC; this gym uses a deterministic synthetic substitute to keep the benchmark reusable within the available compute budget.",
       "weight": 0.6,
       "primary_metric": "future_event_auprc",
       "metrics": {
@@ -80,6 +81,7 @@
     },
     "synthetic_rate_shift": {
       "description": "Scaled reproducible shifted event-rate/motion benchmark used by this gym; reference values are verified synthetic-scale reproduction values, not paper table values.",
+      "notes": "The paper reports robustness across real sensors, platforms, and lighting conditions; this gym measures a smaller shifted synthetic event-rate and motion setting.",
       "weight": 0.4,
       "primary_metric": "future_event_auprc",
       "metrics": {

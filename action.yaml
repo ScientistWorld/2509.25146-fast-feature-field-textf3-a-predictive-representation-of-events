@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Verified corrected focal-weight reproduction; gym passes validation with documented synthetic-data limitation."
+notes: "Final verification passed; cleaned unused legacy files and documented synthetic-scale references."

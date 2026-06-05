@@ -7,7 +7,7 @@ This environment studies predictive representations for sparse event-camera stre
 Work should improve the event representation and its predictive training objective. The central question is how to preserve local structure and motion from sparse event streams while avoiding trivial all-background predictions and overfitting to noise.
 
 ## Approach Scope
-In-scope methods may change the event-coordinate encoding, pooling strategy, local spatial processing, calibration, regularization, or predictive objective, provided the system remains an event-representation method trained from past events to predict future event occupancy.
+In-scope methods may change how past event streams are summarized, regularized, calibrated, and trained for near-future event prediction, provided the system remains a past-events-only predictive representation for sparse event-camera data.
 
 ## Out of Bounds
 - Replacing the task with supervised segmentation, RGB/video prediction, or another modality.

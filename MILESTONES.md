@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-05 01:25] - core_claim_plus
+- Final verification confirmed the active reproduction, scoring files, train/test split artifacts, and method/eval/data separation.
+- Removed unused legacy JSON benchmark and alternate method files that weakened workspace clarity.
+- Added explicit synthetic-reference notes to `scoring/reference.json` and confirmed `python validate.py --compare` passes.
+
 ### [2026-06-05 01:05] - core_claim_plus
 - Job `babe4172-a20` reran the baseline, corrected focal-weight F3 training, aggregate evaluation, train/test split scoring, and `python validate.py --compare` successfully.
 - F3 outperformed voxel persistence on future-event AUPRC and F1 on both the standard synthetic motion split and the shifted-rate/motion split.

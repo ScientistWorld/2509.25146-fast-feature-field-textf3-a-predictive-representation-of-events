@@ -17,9 +17,3 @@ Each sample contains:
 - `past`: binary past event volume `[past_bins, height, width]`
 - `future`: binary future event occupancy `[future_bins, height, width]`
 - `flow`: mean latent line velocity, retained for analysis
-
-The older JSON generator is kept for compatibility experiments:
-
-```bash
-python data/generate_synthetic_events.py --output data/synthetic_event_motion
-```

@@ -1,5 +1,5 @@
 """Fast Feature Field method-side implementation."""
 
-from .fast_feature_field import FastFeatureField, FastFeatureFieldConfig
+from .f3_model import F3Config, FastFeatureField
 
-__all__ = ["FastFeatureField", "FastFeatureFieldConfig"]
+__all__ = ["F3Config", "FastFeatureField"]

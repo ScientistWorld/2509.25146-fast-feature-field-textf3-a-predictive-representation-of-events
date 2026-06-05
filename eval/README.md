@@ -16,6 +16,3 @@ It calls `python -m eval.evaluate_predictions` and reads method artifacts from
 The evaluator writes `scoring/scores.json` and intentionally imports no code
 from `method/`, so future methods can be scored as long as they write the same
 artifact format.
-
-`eval/evaluate_event_motion.py` is retained as a legacy JSON evaluator for
-older sample files, but it is not used by `scripts/evaluate.sh`.
