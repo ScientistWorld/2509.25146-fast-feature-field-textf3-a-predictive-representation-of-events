@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-06-05 00:35] - method_runs
+- Continuation audit found the focal-loss class weighting underweighted sparse positive event voxels relative to the paper supplement's class-imbalance argument.
+- Corrected the active and alternate F3 focal losses.
+- Holding the reported milestone at `method_runs` until a fresh compute job reruns the corrected method and regenerates scores.
 
 ### [2026-06-05 00:10] - core_claim_plus
 - Job `5413d75a-dd2` reran the current baseline and F3 scripts from clean outputs, regenerated `scoring/scores.json` with `centroid_epe_px`, and passed `python validate.py --compare`.

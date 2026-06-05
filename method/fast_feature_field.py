@@ -234,11 +234,12 @@ def class_weighted_focal_loss(logits: Tensor, targets: Tensor, gamma: float = 2.
     """Focal loss from Eq. (10) for sparse future-event voxels."""
     targets = targets.to(logits.dtype)
     event_fraction = targets.mean().detach().clamp(1.0e-4, 1.0 - 1.0e-4)
+    event_weight = 1.0 - event_fraction
     probs = torch.sigmoid(logits)
-    pos = event_fraction * targets * (1.0 - probs).pow(gamma) * F.binary_cross_entropy_with_logits(
+    pos = event_weight * targets * (1.0 - probs).pow(gamma) * F.binary_cross_entropy_with_logits(
         logits, targets, reduction="none"
     )
-    neg = (1.0 - event_fraction) * (1.0 - targets) * probs.pow(gamma) * F.binary_cross_entropy_with_logits(
+    neg = event_fraction * (1.0 - targets) * probs.pow(gamma) * F.binary_cross_entropy_with_logits(
         logits, targets, reduction="none"
     )
     return (pos + neg).mean()

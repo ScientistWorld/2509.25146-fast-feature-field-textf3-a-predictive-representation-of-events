@@ -149,10 +149,12 @@ class FastFeatureField(nn.Module):
 
 def focal_loss_with_logits(logits: torch.Tensor, targets: torch.Tensor, gamma: float = 2.0) -> torch.Tensor:
     probs = torch.sigmoid(logits)
-    alpha = targets.mean(dim=(1, 2, 3), keepdim=True).clamp(1e-4, 1 - 1e-4)
+    event_fraction = targets.mean(dim=(1, 2, 3), keepdim=True).clamp(1e-4, 1 - 1e-4)
+    alpha = 1.0 - event_fraction
     bce = F.binary_cross_entropy_with_logits(logits, targets, reduction="none")
     pt = probs * targets + (1 - probs) * (1 - targets)
-    # Eq. 10 weights event voxels by alpha and non-event voxels by 1-alpha.
+    # The supplement's Lemma 2 requires a large event weight in sparse scenes;
+    # alpha is therefore the complement of the event fraction for positives.
     weights = alpha * targets + (1.0 - alpha) * (1 - targets)
     return (weights * (1 - pt).pow(gamma) * bce).mean()
 

@@ -24,6 +24,11 @@
 
 ## Issues
 
+- 2026-06-05 continuation audit found the class-balanced focal loss was using
+  the raw event fraction as the positive weight. I corrected the active and
+  alternate F3 losses so sparse events receive the large weight required by the
+  paper supplement; a fresh rerun is required before reclaiming
+  `core_claim_plus` for the corrected method.
 - The full paper datasets and downstream labels are large and not practical for the first pass; the initial gym uses a deterministic synthetic event-motion substitute.
 - The login node lacks numpy/torch, so runtime smoke tests must run through the scheduled container job.
 - Job `dbe18308-4ac` was killed inside `scripts/baseline.sh` before any method training. The baseline was importing the torch-backed dataset path even though it only needs NumPy samples. I changed the synthetic generator so PyTorch is imported lazily, changed the baseline to use NumPy samples directly, disabled extra DataLoader workers, and reduced the next smoke-test scale.
@@ -45,3 +50,6 @@
 - Reference scale: the current benchmark reference rows are verified synthetic-scale reproduction values rather than direct paper table values, so this gym should not be claimed above `core_claim_plus` without adding real paper downstream experiments.
 - Model/training scale: the paper trains F3 for 200 epochs at HD/VGA resolutions with a hash table of size `2^19`, 20 ms windows, and 32-channel smoothing. This reproduction keeps the same computational steps but uses 40x40 event windows, a smaller hash table, 640 training sequences, 240 evaluation sequences per split, and 18 epochs.
 - Probability calibration: the previous pass applied a scalar validation bias. This has been removed from `method/train_f3.py` because it is not part of the paper's described F3 method.
+- Focal weighting: the corrected reproduction interprets the paper's class
+  balancing through the supplement's Lemma 2, using the non-event fraction as
+  the event weight so sparse positive voxels are not suppressed.

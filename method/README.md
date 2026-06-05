@@ -22,3 +22,8 @@ python -m method.train --steps 100 --batch-size 8
 Both implementations use the same F3 ingredients: multi-resolution hash
 encoding of event coordinates, temporal sum pooling, local spatial smoothing,
 and a linear future-event prediction head.
+
+The scored trainer uses a dense `[B,T,H,W]` tensor as the loader format, then
+immediately extracts nonzero event coordinates before hash encoding. This keeps
+the paper's sparse coordinate computation in the model while avoiding a larger
+custom collation layer for the scaled synthetic benchmark.
