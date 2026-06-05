@@ -69,6 +69,12 @@ def centroid_endpoint_error(labels: np.ndarray, scores: np.ndarray) -> float:
     return float(np.mean(distances)) if distances else float("nan")
 
 
+def temporal_rate_mae(labels: np.ndarray, scores: np.ndarray) -> float:
+    label_rates = labels.astype(np.float32).mean(axis=(2, 3))
+    score_rates = np.clip(scores.astype(np.float32), 0.0, 1.0).mean(axis=(2, 3))
+    return float(np.mean(np.abs(score_rates - label_rates)))
+
+
 def _seed_for_experiment(experiment: str) -> int:
     raw = hashlib.sha256(f"event-motion-eval-split-v1:{experiment}".encode("utf-8")).digest()
     return int.from_bytes(raw[:8], "little") % (2**32)
@@ -113,6 +119,7 @@ def metrics_for(path: Path, experiment: str) -> dict[str, float]:
         "future_event_f1": f1,
         "brier_score": brier,
         "event_rate_abs_error": event_rate_error,
+        "temporal_rate_mae": temporal_rate_mae(labels, probs),
         "centroid_epe_px": centroid_endpoint_error(labels, probs),
         "best_threshold": threshold,
         "input_positive_rate": input_positive_rate,
@@ -152,9 +159,9 @@ def main() -> None:
     args = parse_args()
     outputs_root = Path(args.outputs_root)
     methods = args.methods or discover_methods(outputs_root)
-    scores = {"experiments": {}}
+    scores = {"slice": SLICE, "experiments": {}}
     for experiment, split in EXPERIMENTS.items():
-        scores["experiments"][experiment] = {"results": {}}
+        scores["experiments"][experiment] = {"slice": SLICE, "results": {}}
         for method in methods:
             method_dir = outputs_root / method
             pred_file = method_dir / f"{split}_predictions.npz"

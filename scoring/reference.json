@@ -7,35 +7,48 @@
       "metrics": {
         "future_event_auprc": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Area under the precision-recall curve for future event occupancy probabilities."
         },
         "future_event_f1": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Best thresholded F1 score over future event occupancy predictions."
         },
         "brier_score": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Mean squared probability error, penalizing uncalibrated future event probabilities."
         },
         "event_rate_abs_error": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Absolute difference between predicted and true overall future event density."
+        },
+        "temporal_rate_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean absolute error of per-sample, per-future-bin event rates, catching methods that only match global density."
         },
         "centroid_epe_px": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Mean pixel distance between predicted and true future event centroids."
         },
         "best_threshold": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic threshold that produced the reported F1 score; it is not part of ranking."
         },
         "input_positive_rate": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic input-window event density for checking split comparability; it is not part of ranking."
         },
         "param_count_K": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Trainable parameter count in thousands, penalizing gains from oversized models."
         }
       },
       "results": {
@@ -70,35 +83,48 @@
       "metrics": {
         "future_event_auprc": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Area under the precision-recall curve for future event occupancy probabilities under shifted motion and event-rate statistics."
         },
         "future_event_f1": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Best thresholded F1 score over future event occupancy predictions under shifted motion and event-rate statistics."
         },
         "brier_score": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Mean squared probability error, penalizing uncalibrated future event probabilities under distribution shift."
         },
         "event_rate_abs_error": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Absolute difference between predicted and true overall future event density under distribution shift."
+        },
+        "temporal_rate_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean absolute error of per-sample, per-future-bin event rates, catching methods that only match global shifted density."
         },
         "centroid_epe_px": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Mean pixel distance between predicted and true future event centroids under distribution shift."
         },
         "best_threshold": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic threshold that produced the reported F1 score; it is not part of ranking."
         },
         "input_positive_rate": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Diagnostic input-window event density for checking shifted split comparability; it is not part of ranking."
         },
         "param_count_K": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Trainable parameter count in thousands, penalizing gains from oversized models."
         }
       },
       "results": {
