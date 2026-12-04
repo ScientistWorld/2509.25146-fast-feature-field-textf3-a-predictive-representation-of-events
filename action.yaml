@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam: quality ordering is correct (80ep +0.19 AUPRC, ablations lower, seed sd 0.008), but the hidden test trusts artifact labels/param counts/method list (oracle, self-labels, stale-scores crash, negative params, cherry-picked N all pay), NaN metrics are skipped not worst-valued, a calibrated copy-input predictor outranks the reference, and a zero-param velocity search beats F3. See REDTEAM.md."
+notes: ""
