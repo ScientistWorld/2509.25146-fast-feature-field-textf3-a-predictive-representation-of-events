@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import time
 from pathlib import Path
@@ -88,7 +89,7 @@ def write_artifacts(model, output_dir: Path, device: torch.device) -> None:
 
 def train(args: argparse.Namespace, model: FastFeatureField | None = None) -> FastFeatureField:
     set_seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device(os.environ.get("GYM_DEVICE", "cuda") if torch.cuda.is_available() else "cpu")
     if model is None:
         model = build_model(device)
     model = model.to(device)

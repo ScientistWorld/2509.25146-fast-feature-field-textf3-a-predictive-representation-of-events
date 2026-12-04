@@ -20,6 +20,7 @@ import argparse
 import itertools
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +31,7 @@ from data import event_data
 
 P = event_data.PAST_BINS
 FB = event_data.FUTURE_BINS
-DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+DEV = torch.device(os.environ.get("GYM_DEVICE", "cuda") if torch.cuda.is_available() else "cpu")
 _GRID = torch.arange(-2.4, 2.4001, 0.2)
 VY, VX = (g.reshape(-1).to(DEV) for g in torch.meshgrid(_GRID, _GRID, indexing="ij"))
 VNORM = torch.hypot(VY, VX)

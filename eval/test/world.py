@@ -47,6 +47,20 @@ WARMUP_BINS = 3
 CANVAS = 128
 SUBSAMPLE_KEEP = 0.3
 
+import os
+
+# World presets (calibration). The gym ships exactly one; see PRESET below.
+PRESETS = {
+    "A": dict(c_std=(0.22, 0.38), c_shift=(0.35, 0.55), jitter=0.12, ba_std=(0.003, 0.012), ba_shift=(0.008, 0.024),
+              n_hot=20, p_osc=0.4, osc_amp=(0.3, 0.8), obj_omega=0.08, obj_acc=0.04, cam_acc=0.025,
+              p_flicker_std=0.3, p_flicker_shift=0.6, max_flicker=1),
+    "B": dict(c_std=(0.22, 0.38), c_shift=(0.35, 0.55), jitter=0.2, ba_std=(0.006, 0.02), ba_shift=(0.012, 0.035),
+              n_hot=30, p_osc=0.6, osc_amp=(0.6, 1.4), obj_omega=0.15, obj_acc=0.06, cam_acc=0.04,
+              p_flicker_std=0.5, p_flicker_shift=0.8, max_flicker=2),
+}
+PRESET = os.environ.get("GYM_WORLD_PRESET", "A")
+CFG = PRESETS[PRESET]
+
 # Hidden world entropy. Every split is drawn from SeedSequence([ENTROPY, split, index]).
 _ENTROPY = 0x6A1F_93C4_D27B_5E08_B3A9_1C6D_F04E_8825
 _SENSOR_STREAM = 0
@@ -71,7 +85,7 @@ def _sensor():
     """Fixed-pattern properties of the (single) simulated camera."""
     rng = _rng(_SENSOR_STREAM)
     threshold_pattern = rng.standard_normal((HEIGHT, WIDTH))
-    n_hot = 10
+    n_hot = CFG["n_hot"]
     hot_flat = rng.choice(HEIGHT * WIDTH, size=n_hot, replace=False)
     hot_rate = rng.uniform(0.25, 0.85, size=n_hot)
     return threshold_pattern, hot_flat // WIDTH, hot_flat % WIDTH, hot_rate
@@ -152,9 +166,9 @@ def _object(rng: np.random.Generator, speed: float, contrast: float) -> dict:
         obj["b"] = rng.uniform(2.0, 8.0)
     obj["c0"] = rng.uniform(-6.0, HEIGHT + 6.0, size=2)  # (y, x)
     obj["v"] = rng.uniform(-1.2, 1.2, size=2) * speed
-    obj["acc"] = rng.normal(0.0, 0.04, size=2) * speed
+    obj["acc"] = rng.normal(0.0, CFG["obj_acc"], size=2) * speed
     obj["phi0"] = rng.uniform(0, 2 * np.pi)
-    obj["omega"] = rng.uniform(-0.08, 0.08) * speed
+    obj["omega"] = rng.uniform(-CFG["obj_omega"], CFG["obj_omega"]) * speed
     obj["base"] = rng.uniform(-1.2, 1.2) * contrast
     if rng.random() < 0.5:
         obj["tex"] = "stripes"
@@ -202,8 +216,8 @@ def simulate(rng: np.random.Generator, regime: str) -> np.ndarray:
     shift = regime == "shift"
     speed = 1.6 if shift else 1.0
     contrast = rng.uniform(0.6, 1.0) if shift else 1.0
-    c_global = rng.uniform(0.28, 0.45) if shift else rng.uniform(0.17, 0.30)
-    r_ba = rng.uniform(0.004, 0.012) if shift else rng.uniform(0.001, 0.005)
+    c_global = rng.uniform(*CFG["c_shift"]) if shift else rng.uniform(*CFG["c_std"])
+    r_ba = rng.uniform(*CFG["ba_shift"]) if shift else rng.uniform(*CFG["ba_std"])
 
     background = _background(rng, contrast)
     static = rng.random() < 0.25
@@ -214,9 +228,29 @@ def simulate(rng: np.random.Generator, regime: str) -> np.ndarray:
         zoom_cam = 0.0
     else:
         v_cam = rng.uniform(-0.8, 0.8, size=2) * speed
-        acc_cam = rng.normal(0.0, 0.025, size=2) * speed
+        acc_cam = rng.normal(0.0, CFG["cam_acc"], size=2) * speed
         omega_cam = rng.uniform(-0.02, 0.02) * speed
         zoom_cam = rng.uniform(-0.015, 0.015) * speed
+    # Periodic ego-motion (legged-robot gait / airframe vibration): an oscillating
+    # image-plane velocity on top of the drift.
+    osc = (not static) and rng.random() < CFG["p_osc"]
+    osc_amp = rng.uniform(*CFG["osc_amp"]) * speed if osc else 0.0
+    osc_period = rng.uniform(4.0, 9.0)
+    osc_dir = rng.uniform(0, 2 * np.pi)
+    osc_phase = rng.uniform(0, 2 * np.pi)
+    # Flickering light sources fixed in the scene (street lamps, LEDs).
+    p_flicker = CFG["p_flicker_shift"] if shift else CFG["p_flicker_std"]
+    n_flicker = int(rng.integers(1, CFG["max_flicker"] + 1)) if rng.random() < p_flicker else 0
+    flickers = [
+        dict(
+            c=CANVAS / 2.0 + rng.uniform(-22, 22, size=2),
+            r=rng.uniform(1.2, 3.0),
+            amp=rng.uniform(0.5, 1.2),
+            period=rng.uniform(2.0, 5.0),
+            phase=rng.uniform(0, 2 * np.pi),
+        )
+        for _ in range(n_flicker)
+    ]
     n_obj = int(rng.choice([0, 1, 2, 3, 4], p=[0.1, 0.25, 0.3, 0.2, 0.15]))
     objects = [_object(rng, speed, contrast) for _ in range(n_obj)]
 
@@ -229,9 +263,17 @@ def simulate(rng: np.random.Generator, regime: str) -> np.ndarray:
     scale = np.exp(zoom_cam * t)
     ry = (yy - cy_view)[None]
     rx = (xx - cx_view)[None]
-    canvas_y = CANVAS / 2.0 + scale * (np.cos(theta) * ry + np.sin(theta) * rx) + v_cam[0] * t + 0.5 * acc_cam[0] * t**2
-    canvas_x = CANVAS / 2.0 + scale * (-np.sin(theta) * ry + np.cos(theta) * rx) + v_cam[1] * t + 0.5 * acc_cam[1] * t**2
+    # displacement of the oscillation: integral of osc_amp * sin(2 pi t / T + phase)
+    w_osc = 2 * np.pi / osc_period
+    osc_disp = osc_amp / w_osc * (np.cos(osc_phase) - np.cos(w_osc * t + osc_phase))
+    canvas_y = (CANVAS / 2.0 + scale * (np.cos(theta) * ry + np.sin(theta) * rx) + v_cam[0] * t
+                + 0.5 * acc_cam[0] * t**2 + np.sin(osc_dir) * osc_disp)
+    canvas_x = (CANVAS / 2.0 + scale * (-np.sin(theta) * ry + np.cos(theta) * rx) + v_cam[1] * t
+                + 0.5 * acc_cam[1] * t**2 + np.cos(osc_dir) * osc_disp)
     log_i = _bilinear(background, canvas_y, canvas_x)
+    for fl in flickers:
+        d2 = (canvas_y - fl["c"][0]) ** 2 + (canvas_x - fl["c"][1]) ** 2
+        log_i = log_i + fl["amp"] * np.sin(2 * np.pi * t / fl["period"] + fl["phase"]) * np.exp(-d2 / (2 * fl["r"] ** 2))
     for obj in objects:
         alpha, tex = _render_object(obj, taus, yy, xx)
         log_i = log_i + alpha * (tex - log_i)
@@ -241,7 +283,7 @@ def simulate(rng: np.random.Generator, regime: str) -> np.ndarray:
     volume = np.zeros((TOTAL_BINS, HEIGHT, WIDTH), dtype=bool)
     for k in range(1, n_frames):
         diff = log_i[k] - reference
-        crossing = threshold * np.exp(0.06 * rng.standard_normal((HEIGHT, WIDTH)))
+        crossing = threshold * np.exp(CFG["jitter"] * rng.standard_normal((HEIGHT, WIDTH)))
         count = np.floor(np.abs(diff) / crossing)
         reference = reference + np.sign(diff) * count * crossing
         b = (k - 1) // SUBSTEPS - WARMUP_BINS

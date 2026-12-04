@@ -32,7 +32,7 @@ EXPERIMENT_REGIMES = {
     "synthetic_rate_shift": "shift",
     "synthetic_event_subsampling": "sub",
 }
-SIZES = {"train": 3000, "val": 500, "dev": 400, "test": 800}
+SIZES = {"train": 6000, "val": 500, "dev": 400, "test": 800}
 
 
 def _pack(volume: np.ndarray) -> np.ndarray:
@@ -57,9 +57,10 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(check: bool = False) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    ANSWER_DIR.mkdir(parents=True, exist_ok=True)
+def build(check: bool = False, data_dir: Path = DATA_DIR, answer_dir: Path = ANSWER_DIR) -> None:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    answer_dir.mkdir(parents=True, exist_ok=True)
+    print(json.dumps({"world_preset": world.PRESET, "config": world.CFG}), flush=True)
     plan = [("train", "train", SIZES["train"]), ("val", "val", SIZES["val"])]
     for exp, regime in EXPERIMENT_REGIMES.items():
         plan.append((f"dev_{exp}", f"dev_{regime}", SIZES["dev"]))
@@ -78,11 +79,11 @@ def build(check: bool = False) -> None:
         if name.startswith("test_"):
             exp = name[len("test_") :]
             outputs = {
-                DATA_DIR / f"{name}.npz": {"past": past},
-                ANSWER_DIR / f"{exp}.npz": {"future": future},
+                data_dir / f"{name}.npz": {"past": past},
+                answer_dir / f"{exp}.npz": {"future": future},
             }
         else:
-            outputs = {DATA_DIR / f"{name}.npz": {"past": past, "future": future}}
+            outputs = {data_dir / f"{name}.npz": {"past": past, "future": future}}
         for path, arrays in outputs.items():
             if check:
                 with np.load(path) as disk:
@@ -94,14 +95,16 @@ def build(check: bool = False) -> None:
                 np.savez_compressed(path, **arrays)
             files[str(path.relative_to(ROOT))] = _sha(path)
     if not check:
-        (ANSWER_DIR / "manifest.json").write_text(json.dumps({"files": files, "stats": stats}, indent=2))
+        (answer_dir / "manifest.json").write_text(json.dumps({"files": files, "stats": stats}, indent=2))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--data-dir", default=str(DATA_DIR))
+    parser.add_argument("--answer-dir", default=str(ANSWER_DIR))
     args = parser.parse_args()
-    build(check=args.check)
+    build(check=args.check, data_dir=Path(args.data_dir).resolve(), answer_dir=Path(args.answer_dir).resolve())
 
 
 if __name__ == "__main__":
