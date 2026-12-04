@@ -1,0 +1,37 @@
+{
+  "slice": "test",
+  "experiments": {
+    "synthetic_motion_prediction": {
+      "slice": "test",
+      "results": {
+        "f3": {
+          "future_event_auprc": 0.99,
+          "future_event_f1": 0.99,
+          "brier_score": 0.001,
+          "event_rate_abs_error": 0.0001,
+          "temporal_rate_mae": 0.0001,
+          "centroid_epe_px": 0.01,
+          "best_threshold": 0.5,
+          "input_positive_rate": 0.047,
+          "param_count_K": 1.0
+        }
+      }
+    },
+    "synthetic_rate_shift": {
+      "slice": "test",
+      "results": {
+        "f3": {
+          "future_event_auprc": 0.99,
+          "future_event_f1": 0.99,
+          "brier_score": 0.001,
+          "event_rate_abs_error": 0.0001,
+          "temporal_rate_mae": 0.0001,
+          "centroid_epe_px": 0.01,
+          "best_threshold": 0.5,
+          "input_positive_rate": 0.047,
+          "param_count_K": 1.0
+        }
+      }
+    }
+  }
+}

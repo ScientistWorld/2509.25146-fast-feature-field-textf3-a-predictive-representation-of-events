@@ -1,0 +1,4 @@
+{"radius": 3.0, "lam": 0.02, "sigma_out": 0.5, "val_ap": 0.5199866025985779}
+{"radius": 3.0, "lam": 0.02, "sigma_out": 0.8, "val_ap": 0.47970766157605454}
+{"radius": 6.0, "lam": 0.02, "sigma_out": 0.5, "val_ap": 0.5115078084537119}
+{"radius": 6.0, "lam": 0.02, "sigma_out": 0.8, "val_ap": 0.476991407234577}

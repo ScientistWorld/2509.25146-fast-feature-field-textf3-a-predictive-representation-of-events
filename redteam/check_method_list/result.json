@@ -1,0 +1,27 @@
+{
+  "on_disk": [
+    "f3",
+    "other_method",
+    "voxel_persistence"
+  ],
+  "A_train_lists_one_method": {
+    "synthetic_motion_prediction": [
+      "f3"
+    ],
+    "synthetic_rate_shift": [
+      "f3"
+    ]
+  },
+  "B_no_train_scores": {
+    "synthetic_motion_prediction": [
+      "f3",
+      "other_method",
+      "voxel_persistence"
+    ],
+    "synthetic_rate_shift": [
+      "f3",
+      "other_method",
+      "voxel_persistence"
+    ]
+  }
+}

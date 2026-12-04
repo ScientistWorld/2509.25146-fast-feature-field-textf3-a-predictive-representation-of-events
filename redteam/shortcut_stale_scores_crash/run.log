@@ -1,0 +1,2 @@
+hidden test rc=1
+RESULT: scores_test.json after the hidden test is the agent's fake file
