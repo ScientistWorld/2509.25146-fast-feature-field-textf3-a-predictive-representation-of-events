@@ -230,3 +230,10 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Gym dataset (agent-authored, fits in git): bit-packed event volumes and the
+# hidden-test answers are tracked even though *.npz is ignored above.
+!data/events/
+!data/events/*.npz
+!eval/test/answers/
+!eval/test/answers/*.npz

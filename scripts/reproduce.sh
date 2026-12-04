@@ -1,18 +1,10 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the gym's reference results end-to-end (inside the container).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Runs the voxel-persistence baseline and the paper's F3 method (paper training
+# schedule, seed 0), then scores both on the visible dev slice
+# (scoring/scores.json, scoring/scores_train.json) and on the hidden test slice
+# (scoring/scores_test.json; needs eval/test/answers/).
 
 set -e
 
@@ -21,4 +13,6 @@ cd "$REPO_ROOT"
 
 rm -rf outputs/voxel_persistence outputs/f3
 bash scripts/baseline.sh voxel_persistence
-bash scripts/method.sh
+bash scripts/method.sh --seed 0
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

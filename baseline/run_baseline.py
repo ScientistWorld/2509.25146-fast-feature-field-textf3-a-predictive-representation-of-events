@@ -1,55 +1,46 @@
+"""Non-learned baselines that predict future events from past events only.
+
+voxel_persistence  every future bin gets a recency-weighted sum of the past
+                   event voxels at the same pixel (the event voxel grid V3 of
+                   Eq. 9 used directly as a predictor: "events keep firing where
+                   they fired recently").
+event_frame        every future bin gets the past event frame (pixel fired at
+                   least once in the past window), I3-style, ignoring time.
+"""
+
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
 
-from data.synthetic_events import make_sample
+from data import event_data
+
+RECENCY = np.array([0.1, 0.2, 0.35, 0.55, 0.8, 1.0], dtype=np.float32)
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--name", choices=["event_frame", "voxel_persistence"], default="voxel_persistence")
-    parser.add_argument("--output-dir", default=None)
-    parser.add_argument("--test-size", type=int, default=240)
-    return parser.parse_args()
-
-
-def predict(past: np.ndarray, name: str, future_bins: int) -> np.ndarray:
+def predict(past: np.ndarray, name: str) -> np.ndarray:
+    past = past.astype(np.float32)
     if name == "event_frame":
-        frame = (past.max(axis=0, keepdims=True) > 0).astype(np.float32)
-        return np.repeat(0.75 * frame + 0.02 * (1 - frame), future_bins, axis=0)
-    # Voxel persistence keeps short-term temporal structure by repeating the
-    # latest past bins; this corresponds to the paper's simple voxel baseline.
-    reps = int(np.ceil(future_bins / past.shape[0]))
-    tiled = np.tile(past, (reps, 1, 1))[:future_bins]
-    return 0.78 * tiled + 0.015 * (1 - tiled)
+        score = past.max(axis=1)
+    else:
+        score = np.tensordot(past, RECENCY / RECENCY.sum(), axes=([1], [0]))
+    score = 0.02 + 0.96 * np.clip(score, 0.0, 1.0)
+    return np.repeat(score[:, None], event_data.FUTURE_BINS, axis=1)
 
 
 def main() -> None:
-    args = parse_args()
-    output_dir = Path(args.output_dir or f"outputs/{args.name}")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    for split in ("test", "shift"):
-        probs, labels, flow, sparse = [], [], [], []
-        for index in range(args.test_size):
-            item = make_sample(index, split)
-            p = item["past"]
-            probs.append(predict(p, args.name, item["future"].shape[0]))
-            labels.append(item["future"])
-            flow.append(item["flow"])
-            sparse.append(float(item["past"].mean()))
-        np.savez_compressed(
-            output_dir / f"{split}_predictions.npz",
-            probs=np.stack(probs),
-            labels=np.stack(labels),
-            flow=np.stack(flow),
-            input_positive_rate=np.asarray(sparse, dtype=np.float32),
-        )
-    with open(output_dir / "metadata.json", "w", encoding="utf-8") as f:
-        json.dump({"method": args.name, "param_count": 0}, f, indent=2)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--name", choices=["voxel_persistence", "event_frame"], default="voxel_persistence")
+    parser.add_argument("--output-dir", default=None)
+    args = parser.parse_args()
+    out = Path(args.output_dir or f"outputs/{args.name}")
+    out.mkdir(parents=True, exist_ok=True)
+    for slice_name in event_data.SLICES:
+        for exp in event_data.EXPERIMENTS:
+            event_data.save_predictions(out, slice_name, exp, predict(event_data.load_inputs(slice_name, exp), args.name))
+    np.savez(out / "weights.npz")  # no trained parameters
 
 
 if __name__ == "__main__":
