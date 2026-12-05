@@ -1,0 +1,20 @@
+{
+  "method": "f3_seed1",
+  "variant": "plain",
+  "param_count": 103110,
+  "args": {
+    "epochs": 200,
+    "batch_size": 8,
+    "lr": 5e-05,
+    "lr_end_factor": 0.1,
+    "weight_decay": 0.01,
+    "keep_min": 0.5,
+    "keep_max": 1.0,
+    "train_size": 0,
+    "seed": 1,
+    "output_dir": "outputs/f3_seed1",
+    "checkpoint": "checkpoints/f3_seed1.pt",
+    "device": "cuda:0",
+    "no_predict": false
+  }
+}

@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2 (world calibration): two enriched hidden-world presets in parallel (one per GPU): dataset build, voxel baseline, brute-force velocity search, F3 on the paper's full 200-epoch schedule and a 10x-LR F3."
+notes: "Hardening job 3: build final hidden-world dataset (10k train), reference F3 (paper schedule) + voxel baseline, and in a sandbox: F3 seeds 1-2, 10x-LR and wide-subsampling variants, no-time ablation, V3 voxel-grid baseline, short training, 10x model, brute force, shortcuts; score all with the no-argument hidden test."

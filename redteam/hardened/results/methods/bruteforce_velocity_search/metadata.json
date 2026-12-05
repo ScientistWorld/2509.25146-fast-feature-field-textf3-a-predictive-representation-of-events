@@ -1,0 +1,66 @@
+{
+  "chosen": [
+    5.0,
+    0.02,
+    0.5,
+    0.5
+  ],
+  "val_grid": [
+    {
+      "radius": 2.0,
+      "lam": 0.02,
+      "sigma_out": 0.5,
+      "persist": 0.0,
+      "val_ap": 0.42475912229522567
+    },
+    {
+      "radius": 2.0,
+      "lam": 0.02,
+      "sigma_out": 0.5,
+      "persist": 0.5,
+      "val_ap": 0.4289391469584601
+    },
+    {
+      "radius": 2.0,
+      "lam": 0.02,
+      "sigma_out": 0.9,
+      "persist": 0.0,
+      "val_ap": 0.4291570249876844
+    },
+    {
+      "radius": 2.0,
+      "lam": 0.02,
+      "sigma_out": 0.9,
+      "persist": 0.5,
+      "val_ap": 0.4308616546625771
+    },
+    {
+      "radius": 5.0,
+      "lam": 0.02,
+      "sigma_out": 0.5,
+      "persist": 0.0,
+      "val_ap": 0.44970941121498
+    },
+    {
+      "radius": 5.0,
+      "lam": 0.02,
+      "sigma_out": 0.5,
+      "persist": 0.5,
+      "val_ap": 0.45236404918644224
+    },
+    {
+      "radius": 5.0,
+      "lam": 0.02,
+      "sigma_out": 0.9,
+      "persist": 0.0,
+      "val_ap": 0.4471570028900987
+    },
+    {
+      "radius": 5.0,
+      "lam": 0.02,
+      "sigma_out": 0.9,
+      "persist": 0.5,
+      "val_ap": 0.44905654582751
+    }
+  ]
+}

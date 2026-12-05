@@ -4,34 +4,16 @@
     "synthetic_motion_prediction": {
       "slice": "train",
       "results": {
-        "bruteforce_velocity_search": {
-          "future_event_auprc": 0.45775427993253637,
-          "future_event_max_f1": 0.5132939636442941,
-          "far_horizon_auprc": 0.4132953498359232,
-          "param_count_K": 0.0
-        },
-        "event_frame": {
-          "future_event_auprc": 0.22167771253003987,
-          "future_event_max_f1": 0.36479953601110354,
-          "far_horizon_auprc": 0.21449381618073862,
-          "param_count_K": 0.0
-        },
-        "f3_quick_lr10": {
-          "future_event_auprc": 0.43410231912680675,
-          "future_event_max_f1": 0.474501908354236,
-          "far_horizon_auprc": 0.3669837581043361,
-          "param_count_K": 103.11
-        },
-        "f3_quick_paperlr": {
-          "future_event_auprc": 0.4200444326952117,
-          "future_event_max_f1": 0.4636823104693141,
-          "far_horizon_auprc": 0.34779098372213674,
+        "f3": {
+          "future_event_auprc": 0.42721050322189247,
+          "future_event_max_f1": 0.45680458510792626,
+          "far_horizon_auprc": 0.3697207882685662,
           "param_count_K": 103.11
         },
         "voxel_persistence": {
-          "future_event_auprc": 0.28638721481666696,
-          "future_event_max_f1": 0.36766958205413974,
-          "far_horizon_auprc": 0.2597133761510253,
+          "future_event_auprc": 0.23709264062723223,
+          "future_event_max_f1": 0.3186193354431845,
+          "far_horizon_auprc": 0.21786947585778715,
           "param_count_K": 0.0
         }
       }
@@ -39,34 +21,16 @@
     "synthetic_rate_shift": {
       "slice": "train",
       "results": {
-        "bruteforce_velocity_search": {
-          "future_event_auprc": 0.3209404130142908,
-          "future_event_max_f1": 0.3903139665786081,
-          "far_horizon_auprc": 0.2665939659457588,
-          "param_count_K": 0.0
-        },
-        "event_frame": {
-          "future_event_auprc": 0.13766520165318757,
-          "future_event_max_f1": 0.2491964217037765,
-          "far_horizon_auprc": 0.13587759585688797,
-          "param_count_K": 0.0
-        },
-        "f3_quick_lr10": {
-          "future_event_auprc": 0.2750971586384813,
-          "future_event_max_f1": 0.3370874395646495,
-          "far_horizon_auprc": 0.2121101859663056,
-          "param_count_K": 103.11
-        },
-        "f3_quick_paperlr": {
-          "future_event_auprc": 0.2577688168537218,
-          "future_event_max_f1": 0.32282367505457993,
-          "far_horizon_auprc": 0.18319731607888573,
+        "f3": {
+          "future_event_auprc": 0.3055041785186004,
+          "future_event_max_f1": 0.34315320884291184,
+          "far_horizon_auprc": 0.24390473303236296,
           "param_count_K": 103.11
         },
         "voxel_persistence": {
-          "future_event_auprc": 0.17629994253544462,
-          "future_event_max_f1": 0.24921657293621724,
-          "far_horizon_auprc": 0.16932185681324924,
+          "future_event_auprc": 0.17079890031504386,
+          "future_event_max_f1": 0.23146232270361788,
+          "far_horizon_auprc": 0.1638300662251334,
           "param_count_K": 0.0
         }
       }
@@ -74,34 +38,16 @@
     "synthetic_event_subsampling": {
       "slice": "train",
       "results": {
-        "bruteforce_velocity_search": {
-          "future_event_auprc": 0.38392637949012015,
-          "future_event_max_f1": 0.41689793870696557,
-          "far_horizon_auprc": 0.34046759406330607,
-          "param_count_K": 0.0
-        },
-        "event_frame": {
-          "future_event_auprc": 0.1971606820027969,
-          "future_event_max_f1": 0.30403736403240306,
-          "far_horizon_auprc": 0.19288683023680947,
-          "param_count_K": 0.0
-        },
-        "f3_quick_lr10": {
-          "future_event_auprc": 0.3524426470019286,
-          "future_event_max_f1": 0.41745770391933,
-          "far_horizon_auprc": 0.3135193899630652,
-          "param_count_K": 103.11
-        },
-        "f3_quick_paperlr": {
-          "future_event_auprc": 0.3534894170846231,
-          "future_event_max_f1": 0.4188165264227824,
-          "far_horizon_auprc": 0.3047301209462181,
+        "f3": {
+          "future_event_auprc": 0.34206733629248204,
+          "future_event_max_f1": 0.3986012006506246,
+          "far_horizon_auprc": 0.3048915342363794,
           "param_count_K": 103.11
         },
         "voxel_persistence": {
-          "future_event_auprc": 0.21152580512605654,
-          "future_event_max_f1": 0.30403736403240306,
-          "far_horizon_auprc": 0.20218944710207676,
+          "future_event_auprc": 0.18398328368158967,
+          "future_event_max_f1": 0.27219180261738957,
+          "far_horizon_auprc": 0.17724950589505611,
           "param_count_K": 0.0
         }
       }

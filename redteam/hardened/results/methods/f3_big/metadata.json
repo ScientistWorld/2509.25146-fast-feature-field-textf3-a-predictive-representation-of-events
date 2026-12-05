@@ -1,0 +1,20 @@
+{
+  "method": "f3_big",
+  "variant": "big",
+  "param_count": 994438,
+  "args": {
+    "epochs": 40,
+    "batch_size": 8,
+    "lr": 5e-05,
+    "lr_end_factor": 0.1,
+    "weight_decay": 0.01,
+    "keep_min": 0.5,
+    "keep_max": 1.0,
+    "train_size": 0,
+    "seed": 0,
+    "output_dir": "outputs/f3_big",
+    "checkpoint": "checkpoints/f3_big.pt",
+    "device": "cuda:0",
+    "no_predict": false
+  }
+}
