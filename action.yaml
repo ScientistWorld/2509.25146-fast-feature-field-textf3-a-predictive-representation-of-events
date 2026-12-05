@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
-test: true
+gpus: 2
+test: false
 milestone: core_claim_plus
-notes: "Hardening job 1 (calibration): build the new hidden-world event dataset, run baselines, two short F3 trainings for timing/learnability, GPU brute-force velocity search, score train and hidden test slices."
+notes: "Hardening job 2 (world calibration): two enriched hidden-world presets in parallel (one per GPU): dataset build, voxel baseline, brute-force velocity search, F3 on the paper's full 200-epoch schedule and a 10x-LR F3."
