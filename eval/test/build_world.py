@@ -32,7 +32,7 @@ EXPERIMENT_REGIMES = {
     "synthetic_rate_shift": "shift",
     "synthetic_event_subsampling": "sub",
 }
-SIZES = {"train": 6000, "val": 500, "dev": 400, "test": 800}
+SIZES = {"train": 10000, "val": 500, "dev": 400, "test": 800}
 
 
 def _pack(volume: np.ndarray) -> np.ndarray:
@@ -60,7 +60,7 @@ def _sha(path: Path) -> str:
 def build(check: bool = False, data_dir: Path = DATA_DIR, answer_dir: Path = ANSWER_DIR) -> None:
     data_dir.mkdir(parents=True, exist_ok=True)
     answer_dir.mkdir(parents=True, exist_ok=True)
-    print(json.dumps({"world_preset": world.PRESET, "config": world.CFG}), flush=True)
+    print(json.dumps({"config": world.CFG}), flush=True)
     plan = [("train", "train", SIZES["train"]), ("val", "val", SIZES["val"])]
     for exp, regime in EXPERIMENT_REGIMES.items():
         plan.append((f"dev_{exp}", f"dev_{regime}", SIZES["dev"]))

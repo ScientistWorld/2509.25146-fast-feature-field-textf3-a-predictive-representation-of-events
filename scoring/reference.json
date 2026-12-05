@@ -1,162 +1,179 @@
 {
   "experiments": {
     "synthetic_motion_prediction": {
-      "description": "Scaled reproducible future-event prediction benchmark used by this gym; reference values are verified synthetic-scale reproduction values, not paper table values.",
-      "notes": "The paper reports downstream results on M3ED, DSEC, and MVSEC; this gym uses a deterministic synthetic substitute to keep the benchmark reusable within the available compute budget.",
-      "weight": 0.6,
+      "description": "Future-event prediction on the gym's hidden-world event-camera crops (standard motion and event rates): predict which pixels fire in each of the next 6 time bins from the past 6 bins.",
+      "notes": "Scaled substitute for the paper's pre-training objective (Eq. 10) on M3ED/DSEC/MVSEC. The paper reports no future-event AUPRC; its own numbers (downstream tasks) are kept under _paper_reported. Rows here are the gym's reference run, not paper values.",
+      "weight": 0.5,
       "primary_metric": "future_event_auprc",
       "metrics": {
         "future_event_auprc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Area under the precision-recall curve for future event occupancy probabilities."
+          "description": "Average precision (area under the precision-recall curve) of the future-event probabilities over every future voxel of every test sample. Ranking-based: insensitive to probability calibration."
         },
-        "future_event_f1": {
+        "far_horizon_auprc": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Best thresholded F1 score over future event occupancy predictions."
+          "description": "Average precision restricted to the later half of the future window (bins 4-6), where persistence of past events stops working and motion has to be predicted."
         },
-        "brier_score": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Mean squared probability error, penalizing uncalibrated future event probabilities."
-        },
-        "event_rate_abs_error": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute difference between predicted and true overall future event density."
-        },
-        "temporal_rate_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean absolute error of per-sample, per-future-bin event rates, catching methods that only match global density."
-        },
-        "centroid_epe_px": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean pixel distance between predicted and true future event centroids."
-        },
-        "best_threshold": {
+        "future_event_max_f1": {
           "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic threshold that produced the reported F1 score; it is not part of ranking."
-        },
-        "input_positive_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic input-window event density for checking split comparability; it is not part of ranking."
+          "coefficient": 0.25,
+          "description": "Best F1 over all thresholds of the same precision-recall curve (one operating point of it)."
         },
         "param_count_K": {
           "higher_is_better": false,
-          "coefficient": -0.0005,
-          "description": "Trainable parameter count in thousands, penalizing gains from oversized models."
+          "coefficient": 0.0,
+          "description": "Trained parameters (thousands) counted by the evaluator from the shipped weights file. Diagnostic only: the budget (<= 113.421K, reference + 10%) is a hard gate; a run above it is scored as failed."
         }
       },
       "results": {
         "voxel_persistence": {
           "type": "baseline",
-          "future_event_auprc": 0.055548664455084745,
-          "future_event_f1": 0.09434687502183955,
-          "brier_score": 0.0667308121919632,
-          "event_rate_abs_error": 0.005417443811893463,
-          "temporal_rate_mae": 0.006172873250826638,
-          "centroid_epe_px": 2.8941969860691272,
-          "best_threshold": 0.05,
-          "input_positive_rate": 0.04735090956091881,
+          "future_event_auprc": 0.2535,
+          "far_horizon_auprc": 0.2359,
+          "future_event_max_f1": 0.3187,
           "param_count_K": 0.0
         },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.3578895189038852,
-          "future_event_f1": 0.408101223234241,
-          "brier_score": 0.15190288424491882,
-          "event_rate_abs_error": 0.33566421270370483,
-          "temporal_rate_mae": 0.33566430013696646,
-          "centroid_epe_px": 4.210554727246801,
-          "best_threshold": 0.65,
-          "input_positive_rate": 0.04735090956091881,
-          "param_count_K": 96.772
+          "future_event_auprc": 0.4066,
+          "far_horizon_auprc": 0.3511,
+          "future_event_max_f1": 0.4397,
+          "param_count_K": 103.11
         }
       }
     },
     "synthetic_rate_shift": {
-      "description": "Scaled reproducible shifted event-rate/motion benchmark used by this gym; reference values are verified synthetic-scale reproduction values, not paper table values.",
-      "notes": "The paper reports robustness across real sensors, platforms, and lighting conditions; this gym measures a smaller shifted synthetic event-rate and motion setting.",
-      "weight": 0.4,
+      "description": "Same prediction task under a night-like / different-sensor-setting shift: faster motion, higher contrast thresholds, lower scene contrast, more background noise and flicker. Methods train only on the standard regime.",
+      "notes": "Scaled analogue of the paper's robustness claims across lighting conditions, sensors and event rates (Sec. 2.6, Fig. 8b-d).",
+      "weight": 0.25,
       "primary_metric": "future_event_auprc",
       "metrics": {
         "future_event_auprc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Area under the precision-recall curve for future event occupancy probabilities under shifted motion and event-rate statistics."
+          "description": "Average precision (area under the precision-recall curve) of the future-event probabilities over every future voxel of every test sample. Ranking-based: insensitive to probability calibration."
         },
-        "future_event_f1": {
+        "far_horizon_auprc": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Best thresholded F1 score over future event occupancy predictions under shifted motion and event-rate statistics."
+          "description": "Average precision restricted to the later half of the future window (bins 4-6), where persistence of past events stops working and motion has to be predicted."
         },
-        "brier_score": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Mean squared probability error, penalizing uncalibrated future event probabilities under distribution shift."
-        },
-        "event_rate_abs_error": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute difference between predicted and true overall future event density under distribution shift."
-        },
-        "temporal_rate_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean absolute error of per-sample, per-future-bin event rates, catching methods that only match global shifted density."
-        },
-        "centroid_epe_px": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean pixel distance between predicted and true future event centroids under distribution shift."
-        },
-        "best_threshold": {
+        "future_event_max_f1": {
           "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic threshold that produced the reported F1 score; it is not part of ranking."
-        },
-        "input_positive_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic input-window event density for checking shifted split comparability; it is not part of ranking."
+          "coefficient": 0.25,
+          "description": "Best F1 over all thresholds of the same precision-recall curve (one operating point of it)."
         },
         "param_count_K": {
           "higher_is_better": false,
-          "coefficient": -0.0005,
-          "description": "Trainable parameter count in thousands, penalizing gains from oversized models."
+          "coefficient": 0.0,
+          "description": "Trained parameters (thousands) counted by the evaluator from the shipped weights file. Diagnostic only: the budget (<= 113.421K, reference + 10%) is a hard gate; a run above it is scored as failed."
         }
       },
       "results": {
         "voxel_persistence": {
           "type": "baseline",
-          "future_event_auprc": 0.04893077194415942,
-          "future_event_f1": 0.07691970418871123,
-          "brier_score": 0.06464017927646637,
-          "event_rate_abs_error": 0.007668793201446533,
-          "temporal_rate_mae": 0.008302531258568096,
-          "centroid_epe_px": 3.7361315875545014,
-          "best_threshold": 0.05,
-          "input_positive_rate": 0.04632291942834854,
+          "future_event_auprc": 0.1696,
+          "far_horizon_auprc": 0.16,
+          "future_event_max_f1": 0.2291,
           "param_count_K": 0.0
         },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.2791512850965923,
-          "future_event_f1": 0.3445128568932748,
-          "brier_score": 0.15696723759174347,
-          "event_rate_abs_error": 0.3427982032299042,
-          "temporal_rate_mae": 0.3427981451792486,
-          "centroid_epe_px": 4.6921087395493535,
-          "best_threshold": 0.625,
-          "input_positive_rate": 0.04632291942834854,
-          "param_count_K": 96.772
+          "future_event_auprc": 0.2997,
+          "far_horizon_auprc": 0.2377,
+          "future_event_max_f1": 0.3365,
+          "param_count_K": 103.11
+        }
+      }
+    },
+    "synthetic_event_subsampling": {
+      "description": "Same prediction task when only 30% of the past events are delivered (random subsampling of the input), while the targets keep every event.",
+      "notes": "Scaled analogue of the paper's event-rate robustness study (Fig. 8e: features and flow degrade gracefully when the input events are sub-sampled). This is where the paper's method degrades, so it leaves headroom.",
+      "weight": 0.25,
+      "primary_metric": "future_event_auprc",
+      "metrics": {
+        "future_event_auprc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Average precision (area under the precision-recall curve) of the future-event probabilities over every future voxel of every test sample. Ranking-based: insensitive to probability calibration."
+        },
+        "far_horizon_auprc": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Average precision restricted to the later half of the future window (bins 4-6), where persistence of past events stops working and motion has to be predicted."
+        },
+        "future_event_max_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Best F1 over all thresholds of the same precision-recall curve (one operating point of it)."
+        },
+        "param_count_K": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Trained parameters (thousands) counted by the evaluator from the shipped weights file. Diagnostic only: the budget (<= 113.421K, reference + 10%) is a hard gate; a run above it is scored as failed."
+        }
+      },
+      "results": {
+        "voxel_persistence": {
+          "type": "baseline",
+          "future_event_auprc": 0.1771,
+          "far_horizon_auprc": 0.1703,
+          "future_event_max_f1": 0.2662,
+          "param_count_K": 0.0
+        },
+        "f3": {
+          "type": "proposed",
+          "future_event_auprc": 0.321,
+          "far_horizon_auprc": 0.2845,
+          "future_event_max_f1": 0.3786,
+          "param_count_K": 103.11
         }
       }
     }
+  },
+  "_paper_reported": {
+    "note": "Numbers reported in the paper (arXiv 2509.25146) on real event data. The gym does not reproduce these downstream tasks; its scored experiments measure the pre-training objective (future-event prediction) on a scaled synthetic world, so none of these values is on the gym's scale.",
+    "optical_flow_m3ed_car_daytime_AEE": {
+      "I3": 12.21,
+      "V3": 10.99,
+      "F3": 5.35,
+      "source": "Fig. 6 table"
+    },
+    "optical_flow_m3ed_car_daytime_3PE_percent": {
+      "I3": 78.64,
+      "V3": 82.01,
+      "F3": 52.05
+    },
+    "optical_flow_m3ed_spot_AEE": {
+      "V3": 22.83,
+      "F3": 9.65
+    },
+    "optical_flow_m3ed_falcon_AEE": {
+      "V3": 11.83,
+      "F3": 7.43
+    },
+    "optical_flow_car_nighttime_AEE": {
+      "I3": 23.38,
+      "V3": 12.75,
+      "F3": 6.51,
+      "source": "Fig. 8b table (trained on daytime)"
+    },
+    "segmentation_m3ed_mIoU_percent": {
+      "I3": 51.71,
+      "V3": 54.92,
+      "F3": 66.28
+    },
+    "segmentation_dsec_mIoU_percent": {
+      "EV-SegNet": 51.76,
+      "ESS": 51.57,
+      "I3": 48.78,
+      "V3": 49.95,
+      "F3": 55.41
+    },
+    "event_subsampling_robustness": "With 50% of the input events, flow AEE degrades by less than 10%; with 25% of the events, F3 features keep cosine similarity > 0.8 (Fig. 8e).",
+    "rho_trainable_parameters": "~38K (largest rho); receptive field 37x37, 32 channels",
+    "speed": "F3 at 120 Hz (HD) and 440 Hz (VGA) on an RTX 4090"
   }
 }

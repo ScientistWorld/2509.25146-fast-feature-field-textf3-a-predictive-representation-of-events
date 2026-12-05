@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import random
 import time
 from pathlib import Path
@@ -42,6 +41,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--output-dir", default="outputs/f3")
     p.add_argument("--checkpoint", default="checkpoints/f3.pt")
+    p.add_argument("--device", default="cuda")
     p.add_argument("--no-predict", action="store_true")
     return p.parse_args()
 
@@ -89,7 +89,7 @@ def write_artifacts(model, output_dir: Path, device: torch.device) -> None:
 
 def train(args: argparse.Namespace, model: FastFeatureField | None = None) -> FastFeatureField:
     set_seed(args.seed)
-    device = torch.device(os.environ.get("GYM_DEVICE", "cuda") if torch.cuda.is_available() else "cpu")
+    device = torch.device(args.device if torch.cuda.is_available() else "cpu")
     if model is None:
         model = build_model(device)
     model = model.to(device)

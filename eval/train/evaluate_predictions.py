@@ -61,29 +61,26 @@ def pr_curve(labels: np.ndarray, scores: np.ndarray):
     return tp, fp, positives
 
 
-def average_precision(labels: np.ndarray, scores: np.ndarray) -> float:
+def ap_and_max_f1(labels: np.ndarray, scores: np.ndarray) -> tuple[float, float]:
+    """Average precision (step-wise, as sklearn) and the best F1 over all thresholds."""
     tp, fp, positives = pr_curve(labels, scores)
     if positives <= 0:
-        return 0.0
+        return 0.0, 0.0
     precision = tp / (tp + fp)
     recall = tp / positives
-    return float(np.sum(np.diff(np.r_[0.0, recall]) * precision))
-
-
-def max_f1(labels: np.ndarray, scores: np.ndarray) -> float:
-    tp, fp, positives = pr_curve(labels, scores)
-    if positives <= 0:
-        return 0.0
-    f1 = 2 * tp / (tp + fp + positives)
-    return float(f1.max())
+    ap = float(np.sum(np.diff(np.r_[0.0, recall]) * precision))
+    f1 = float((2 * tp / (tp + fp + positives)).max())
+    return ap, f1
 
 
 def metrics(probs: np.ndarray, future: np.ndarray) -> dict[str, float]:
     half = future.shape[1] // 2
+    ap, f1 = ap_and_max_f1(future, probs)
+    far_ap, _ = ap_and_max_f1(future[:, half:], probs[:, half:])
     return {
-        "future_event_auprc": average_precision(future, probs),
-        "future_event_max_f1": max_f1(future, probs),
-        "far_horizon_auprc": average_precision(future[:, half:], probs[:, half:]),
+        "future_event_auprc": ap,
+        "future_event_max_f1": f1,
+        "far_horizon_auprc": far_ap,
     }
 
 

@@ -47,19 +47,24 @@ WARMUP_BINS = 3
 CANVAS = 128
 SUBSAMPLE_KEEP = 0.3
 
-import os
-
-# World presets (calibration). The gym ships exactly one; see PRESET below.
-PRESETS = {
-    "A": dict(c_std=(0.22, 0.38), c_shift=(0.35, 0.55), jitter=0.12, ba_std=(0.003, 0.012), ba_shift=(0.008, 0.024),
-              n_hot=20, p_osc=0.4, osc_amp=(0.3, 0.8), obj_omega=0.08, obj_acc=0.04, cam_acc=0.025,
-              p_flicker_std=0.3, p_flicker_shift=0.6, max_flicker=1),
-    "B": dict(c_std=(0.22, 0.38), c_shift=(0.35, 0.55), jitter=0.2, ba_std=(0.006, 0.02), ba_shift=(0.012, 0.035),
-              n_hot=30, p_osc=0.6, osc_amp=(0.6, 1.4), obj_omega=0.15, obj_acc=0.06, cam_acc=0.04,
-              p_flicker_std=0.5, p_flicker_shift=0.8, max_flicker=2),
-}
-PRESET = os.environ.get("GYM_WORLD_PRESET", "A")
-CFG = PRESETS[PRESET]
+# Scene / sensor configuration of the shipped world (calibrated in hardening job 2,
+# "preset A": the hand-written velocity-extrapolation brute force no longer beats F3).
+CFG = dict(
+    c_std=(0.22, 0.38),          # contrast threshold range, standard regime
+    c_shift=(0.35, 0.55),        # contrast threshold range, shifted regime
+    jitter=0.12,                 # per-crossing log-threshold noise
+    ba_std=(0.003, 0.012),       # background-activity rate per voxel, standard
+    ba_shift=(0.008, 0.024),     # background-activity rate per voxel, shifted
+    n_hot=20,                    # fixed hot pixels of the sensor
+    p_osc=0.4,                   # probability of periodic (gait-like) ego-motion
+    osc_amp=(0.3, 0.8),          # its velocity amplitude, px / bin
+    obj_omega=0.08,              # max object angular velocity, rad / bin
+    obj_acc=0.04,                # object acceleration std, px / bin^2
+    cam_acc=0.025,               # camera acceleration std, px / bin^2
+    p_flicker_std=0.3,           # probability of a flickering light, standard
+    p_flicker_shift=0.6,         # same, shifted (night-like) regime
+    max_flicker=1,
+)
 
 # Hidden world entropy. Every split is drawn from SeedSequence([ENTROPY, split, index]).
 _ENTROPY = 0x6A1F_93C4_D27B_5E08_B3A9_1C6D_F04E_8825

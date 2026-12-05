@@ -22,12 +22,11 @@ Probabilities must be finite and inside [0, 1].
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import numpy as np
 
-DATA_DIR = Path(os.environ.get("GYM_EVENTS_DIR", Path(__file__).resolve().parent / "events"))
+DATA_DIR = Path(__file__).resolve().parent / "events"
 HEIGHT = 48
 WIDTH = 48
 PAST_BINS = 6
