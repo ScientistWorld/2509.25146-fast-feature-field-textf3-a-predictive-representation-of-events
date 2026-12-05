@@ -21,7 +21,12 @@ Paper Sec. 2.2 / Materials and Methods, official config
 
 Scaled to this gym: 48x48 crops, 6 past / 6 future bins. The hash grid keeps
 the official ratios (finest spatial grid = frame / 4, finest temporal grid ~
-one cell per past bin) and a 2^13-entry table per level instead of 2^19.
+one cell per past bin). The table size follows the paper's own sizing rule:
+at HD its 2^19 entries just hold the finest level's dense grid
+(181 x 321 x 9 = 522,909 vertices); here the finest grid has 13 x 13 x 7 =
+1,183 vertices, so the table has 2^11 = 2,048 entries per level (every level
+is indexed directly, as the paper's finest level nearly is). A larger table
+would only add entries no coordinate ever reaches.
 """
 
 from __future__ import annotations
@@ -41,7 +46,7 @@ class F3Config:
     future_bins: int = 6
     levels: int = 4
     features_per_level: int = 2
-    log2_hash_size: int = 13
+    log2_hash_size: int = 11
     coarsest_resolution: tuple[int, int, int] = (2, 2, 1)  # (x, y, t)
     finest_resolution: tuple[int, int, int] = (12, 12, 6)  # (x, y, t)
     channels: int = 32

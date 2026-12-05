@@ -11,6 +11,9 @@ Variants
            loss and training schedule as F3 (no hash encoder)
   big      ~10x larger F3 (6 levels x 4 features, 2^15 table, 64 channels,
            5 blocks per stage); breaks the parameter budget
+  wide     F3 with a 55-channel rho (112,585 parameters): fits the pre-fix budget
+           (113,421, which counted 2^13-entry tables mostly never reached) by
+           moving the unused table entries into rho; breaks the fixed budget
 """
 
 from __future__ import annotations
@@ -46,21 +49,24 @@ class V3VoxelGrid(fm.FastFeatureField):
         return past.float()
 
 
-def build(variant: str) -> fm.FastFeatureField:
+def build(variant: str, cfg: fm.F3Config | None = None) -> fm.FastFeatureField:
+    cfg = cfg or fm.F3Config()
     if variant == "no_time":
-        return F3NoTime(fm.F3Config())
+        return F3NoTime(cfg)
     if variant == "v3":
-        return V3VoxelGrid(fm.F3Config())
+        return V3VoxelGrid(cfg)
+    if variant == "wide":
+        return fm.FastFeatureField(fm.F3Config(channels=55))
     if variant == "big":
         return fm.FastFeatureField(
             fm.F3Config(levels=6, features_per_level=4, log2_hash_size=15, channels=64, blocks_per_stage=5)
         )
-    return fm.FastFeatureField(fm.F3Config())
+    return fm.FastFeatureField(cfg)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--variant", choices=["plain", "no_time", "v3", "big"], default="plain")
+    parser.add_argument("--variant", choices=["plain", "no_time", "v3", "big", "wide"], default="plain")
     args, rest = parser.parse_known_args()
     sys.argv = [sys.argv[0]] + rest
     targs = tr.parse_args()

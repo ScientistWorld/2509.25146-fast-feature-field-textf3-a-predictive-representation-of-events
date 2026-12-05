@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening job 4 (final): reference alone (baselines + paper-schedule F3 with the paper-scaled 2^11 hash table) -> scores; then audit sandbox: job-3 variants rescored from saved weights, 10x-LR retrained, 55-channel F3 (old-budget loophole), brute force, shortcuts incl. int-dtype weights and dev-label fine-tuning; hidden test with final and job-3 evaluators."

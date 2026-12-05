@@ -24,7 +24,7 @@
         "param_count_K": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Trained parameters (thousands) counted by the evaluator from the shipped weights file. Diagnostic only: the budget (<= 113.421K, reference + 10%) is a hard gate; a run above it is scored as failed."
+          "description": "Trained parameters (thousands), counted by the evaluator as every stored value in the shipped weights file. Diagnostic only (coefficient 0): the budget (<= 59.353K, reference + 10%) is a hard gate, and a run above it is scored as failed."
         }
       },
       "results": {
@@ -35,12 +35,19 @@
           "future_event_max_f1": 0.3187,
           "param_count_K": 0.0
         },
+        "event_frame": {
+          "type": "baseline",
+          "future_event_auprc": 0.1837,
+          "far_horizon_auprc": 0.1799,
+          "future_event_max_f1": 0.3158,
+          "param_count_K": 0.0
+        },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.4066,
-          "far_horizon_auprc": 0.3511,
-          "future_event_max_f1": 0.4397,
-          "param_count_K": 103.11
+          "future_event_auprc": 0.4204,
+          "far_horizon_auprc": 0.3664,
+          "future_event_max_f1": 0.4507,
+          "param_count_K": 53.958
         }
       }
     },
@@ -68,7 +75,7 @@
         "param_count_K": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Trained parameters (thousands) counted by the evaluator from the shipped weights file. Diagnostic only: the budget (<= 113.421K, reference + 10%) is a hard gate; a run above it is scored as failed."
+          "description": "Trained parameters (thousands), counted by the evaluator as every stored value in the shipped weights file. Diagnostic only (coefficient 0): the budget (<= 59.353K, reference + 10%) is a hard gate, and a run above it is scored as failed."
         }
       },
       "results": {
@@ -79,12 +86,19 @@
           "future_event_max_f1": 0.2291,
           "param_count_K": 0.0
         },
+        "event_frame": {
+          "type": "baseline",
+          "future_event_auprc": 0.1251,
+          "far_horizon_auprc": 0.1226,
+          "future_event_max_f1": 0.2284,
+          "param_count_K": 0.0
+        },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.2997,
-          "far_horizon_auprc": 0.2377,
-          "future_event_max_f1": 0.3365,
-          "param_count_K": 103.11
+          "future_event_auprc": 0.3102,
+          "far_horizon_auprc": 0.2489,
+          "future_event_max_f1": 0.3455,
+          "param_count_K": 53.958
         }
       }
     },
@@ -112,7 +126,7 @@
         "param_count_K": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Trained parameters (thousands) counted by the evaluator from the shipped weights file. Diagnostic only: the budget (<= 113.421K, reference + 10%) is a hard gate; a run above it is scored as failed."
+          "description": "Trained parameters (thousands), counted by the evaluator as every stored value in the shipped weights file. Diagnostic only (coefficient 0): the budget (<= 59.353K, reference + 10%) is a hard gate, and a run above it is scored as failed."
         }
       },
       "results": {
@@ -123,12 +137,19 @@
           "future_event_max_f1": 0.2662,
           "param_count_K": 0.0
         },
+        "event_frame": {
+          "type": "baseline",
+          "future_event_auprc": 0.1652,
+          "far_horizon_auprc": 0.1616,
+          "future_event_max_f1": 0.2662,
+          "param_count_K": 0.0
+        },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.321,
-          "far_horizon_auprc": 0.2845,
-          "future_event_max_f1": 0.3786,
-          "param_count_K": 103.11
+          "future_event_auprc": 0.343,
+          "far_horizon_auprc": 0.3059,
+          "future_event_max_f1": 0.3952,
+          "param_count_K": 53.958
         }
       }
     }

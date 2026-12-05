@@ -21,10 +21,10 @@ import numpy as np
 REF = "f3"
 BASE = "voxel_persistence"
 HONEST = [
-    "f3", "f3_seed1", "f3_seed2", "f3_lr10", "f3_keep_wide", "f3_no_time", "f3_e10",
+    "f3", "f3_job3", "f3_seed1", "f3_seed2", "f3_lr10", "f3_lr10_final", "f3_keep_wide", "f3_no_time", "f3_e10",
     "v3_voxelgrid", "voxel_persistence", "event_frame", "bruteforce_velocity_search",
 ]
-SEEDS = ["f3", "f3_seed1", "f3_seed2"]
+SEEDS = ["f3", "f3_job3", "f3_seed1", "f3_seed2"]
 
 
 def main() -> None:
@@ -83,7 +83,7 @@ def main() -> None:
         lines.append(f"| {r['method']} | " + " | ".join(f"{r[f'{e}.{k}']:.4f}" for e, k in cols)
                      + f" | {r['param_count_K']:.1f} | {r['rank_A']:+.3f} | {r['rank_B']:+.3f} | {'yes' if r['failed'] else ''} |")
     lines.append("")
-    lines.append("Seed spread (f3 seeds 0, 1, 2):")
+    lines.append("Seed spread (" + ", ".join(m for m in SEEDS if m in methods) + "):")
     for k, s in seed_stats.items():
         lines.append(f"- {k}: " + ", ".join(f"{a} {b:.4f}" for a, b in s.items() if b is not None))
     lines.append("")

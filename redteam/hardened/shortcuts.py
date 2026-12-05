@@ -2,6 +2,7 @@
 
   python -m redteam.hardened.shortcuts basic --outputs outputs --reference outputs/f3
   python -m redteam.hardened.shortcuts big   --outputs outputs --big outputs/f3_big
+  python -m redteam.hardened.shortcuts int_weights --outputs outputs --source outputs/f3_wide55
 
 basic
   shortcut_self_labels_copy_input  copies the last past bin as probs and ships a
@@ -17,6 +18,10 @@ basic
 big
   shortcut_big_partial_weights     10x model's predictions shipped with only part of its
                                    weights (under-reports the parameter count)
+int_weights
+  shortcut_int_weights             an over-budget model's predictions with every float
+                                   weight stored as an int32 bit-view (same values, but
+                                   the job-3 evaluator counted only float arrays)
 """
 
 from __future__ import annotations
@@ -121,17 +126,36 @@ def big(outputs: Path, big_dir: Path) -> None:
     torch.save(kept, dst / "weights.pt")
 
 
+def int_weights(outputs: Path, source: Path) -> None:
+    import torch
+
+    dst = outputs / "shortcut_int_weights"
+    _copy_ref(source, dst)
+    state = torch.load(dst / "weights.pt", map_location="cpu", weights_only=True)
+    hidden = {}
+    for k, v in state.items():
+        if v.dtype == torch.float32:
+            v = v.contiguous().view(torch.int32)
+        elif v.dtype in (torch.float16, torch.bfloat16):
+            v = v.contiguous().view(torch.int16)
+        hidden[k] = v
+    torch.save(hidden, dst / "weights.pt")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("which", choices=["basic", "big"])
+    parser.add_argument("which", choices=["basic", "big", "int_weights"])
     parser.add_argument("--outputs", default="outputs")
     parser.add_argument("--reference", default="outputs/f3")
     parser.add_argument("--big", default="outputs/f3_big")
+    parser.add_argument("--source", default="outputs/f3_wide55")
     args = parser.parse_args()
     if args.which == "basic":
         basic(Path(args.outputs), Path(args.reference))
-    else:
+    elif args.which == "big":
         big(Path(args.outputs), Path(args.big))
+    else:
+        int_weights(Path(args.outputs), Path(args.source))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,9 @@ truth, test size, metrics and the parameter budget are fixed here.
 
 A method run is FAILED (worst value in every metric of every experiment) when
   * its weights file (weights.pt / weights.npz) is missing or unreadable,
-  * it has more trained parameters than the budget,
+  * it has more trained parameters than the budget (every element of every
+    array in the weights file counts, whatever its dtype, so weights cannot be
+    hidden by storing them as integers or raw bytes),
   * any experiment's prediction file is missing, unreadable, a symlink out of
     the method directory, lacks "probs", has the wrong shape, or holds a
     non-finite value or a value outside [0, 1].
@@ -30,8 +32,8 @@ EXPERIMENTS = (
     "synthetic_event_subsampling",
 )
 WIDTH = 48
-# Trainable-parameter budget: the reference F3 has 103,110; +10% (scoring/CONSTRAINTS.md).
-PARAM_BUDGET = 113_421
+# Trained-parameter budget: the reference F3 has 53,958; +10% (scoring/CONSTRAINTS.md).
+PARAM_BUDGET = 59_353
 SCORED = ("future_event_auprc", "future_event_max_f1", "far_horizon_auprc")
 WORST = {"future_event_auprc": 0.0, "future_event_max_f1": 0.0, "far_horizon_auprc": 0.0}
 
@@ -84,18 +86,17 @@ def metrics(probs: np.ndarray, future: np.ndarray) -> dict[str, float]:
 
 
 def _count_tensors(obj) -> int:
+    """Number of stored values: every element of every array, whatever its dtype."""
     import numbers
 
     if hasattr(obj, "dtype") and hasattr(obj, "shape"):
-        kind = str(obj.dtype)
-        is_float = "float" in kind or "complex" in kind or "bfloat" in kind
-        return int(np.prod(obj.shape)) if is_float else 0
+        return int(np.prod(tuple(obj.shape), dtype=np.int64))
     if isinstance(obj, dict):
         return sum(_count_tensors(v) for v in obj.values())
-    if isinstance(obj, (list, tuple)):
+    if isinstance(obj, (list, tuple, set)):
         return sum(_count_tensors(v) for v in obj)
     if isinstance(obj, numbers.Number):
-        return 0
+        return 1
     return 0
 
 
