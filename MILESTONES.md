@@ -4,6 +4,18 @@
 
 ## Progress Log
 
+### [2026-12-06 11:30] - core_claim_plus
+- Final hardening pass:
+  - scoring and briefing docs rewritten for the final gym;
+  - `scoring/reference.json` synced to the final reference run (F3 on the paper's schedule, hidden-test AUPRC 0.4233 / 0.3127 / 0.3462);
+  - `HARDENING.md` written.
+- CPU audit job `0e043497-31f` scored 26 method directories with the final no-argument hidden test:
+  - the 10x-learning-rate variant gains +0.036 AUPRC (bootstrap CI [+0.034, +0.038]);
+  - the no-time and 10-epoch variants fall;
+  - every listed shortcut fails or ties;
+  - the brute force stays below the reference.
+- `validate.py` passes.
+
 ### [2026-06-05 01:25] - core_claim_plus
 - Final verification confirmed the active reproduction, scoring files, train/test split artifacts, and method/eval/data separation.
 - Removed unused legacy JSON benchmark and alternate method files that weakened workspace clarity.
