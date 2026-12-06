@@ -1,0 +1,20 @@
+{
+  "method": "f3_lr10_final",
+  "variant": "plain",
+  "param_count": 53958,
+  "args": {
+    "epochs": 200,
+    "batch_size": 8,
+    "lr": 0.0005,
+    "lr_end_factor": 0.1,
+    "weight_decay": 0.01,
+    "keep_min": 0.5,
+    "keep_max": 1.0,
+    "train_size": 0,
+    "seed": 0,
+    "output_dir": "outputs/f3_lr10_final",
+    "checkpoint": "checkpoints/f3_lr10_final.pt",
+    "device": "cuda:1",
+    "no_predict": false
+  }
+}

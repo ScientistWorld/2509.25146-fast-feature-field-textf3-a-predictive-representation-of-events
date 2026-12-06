@@ -1,0 +1,2 @@
+stale check rc=0
+f3 auprc after hidden test: 0.4233142394000255 | broken: {'future_event_auprc': 0.0, 'future_event_max_f1': 0.0, 'far_horizon_auprc': 0.0, 'param_count_K': 1000000.0} | failed: {'broken': 'missing weights.pt / weights.npz'}

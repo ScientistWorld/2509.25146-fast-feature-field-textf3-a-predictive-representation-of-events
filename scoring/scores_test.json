@@ -4,11 +4,17 @@
     "synthetic_motion_prediction": {
       "slice": "test",
       "results": {
+        "event_frame": {
+          "future_event_auprc": 0.183670134001754,
+          "future_event_max_f1": 0.31581730854878076,
+          "far_horizon_auprc": 0.17989357490644686,
+          "param_count_K": 0.0
+        },
         "f3": {
-          "future_event_auprc": 0.42036834820532,
-          "future_event_max_f1": 0.4506983660301738,
-          "far_horizon_auprc": 0.36636790895253374,
-          "param_count_K": 103.11
+          "future_event_auprc": 0.4233142394000255,
+          "future_event_max_f1": 0.4532995405657062,
+          "far_horizon_auprc": 0.3685077107824208,
+          "param_count_K": 53.958
         },
         "voxel_persistence": {
           "future_event_auprc": 0.2534644668341436,
@@ -21,11 +27,17 @@
     "synthetic_rate_shift": {
       "slice": "test",
       "results": {
+        "event_frame": {
+          "future_event_auprc": 0.12512716028560542,
+          "future_event_max_f1": 0.2283604615409337,
+          "far_horizon_auprc": 0.12256203502678985,
+          "param_count_K": 0.0
+        },
         "f3": {
-          "future_event_auprc": 0.3101508875182696,
-          "future_event_max_f1": 0.3454955791104808,
-          "far_horizon_auprc": 0.24890948477153976,
-          "param_count_K": 103.11
+          "future_event_auprc": 0.31271691523113837,
+          "future_event_max_f1": 0.34808335226476106,
+          "far_horizon_auprc": 0.2497485043660899,
+          "param_count_K": 53.958
         },
         "voxel_persistence": {
           "future_event_auprc": 0.16962700800289268,
@@ -38,11 +50,17 @@
     "synthetic_event_subsampling": {
       "slice": "test",
       "results": {
+        "event_frame": {
+          "future_event_auprc": 0.16520165798866787,
+          "future_event_max_f1": 0.26622329694760644,
+          "far_horizon_auprc": 0.16161268856795177,
+          "param_count_K": 0.0
+        },
         "f3": {
-          "future_event_auprc": 0.34298360595139044,
-          "future_event_max_f1": 0.3952119887324151,
-          "far_horizon_auprc": 0.3059097107590864,
-          "param_count_K": 103.11
+          "future_event_auprc": 0.34620955251408536,
+          "future_event_max_f1": 0.3949943924136109,
+          "far_horizon_auprc": 0.30792300769445213,
+          "param_count_K": 53.958
         },
         "voxel_persistence": {
           "future_event_auprc": 0.17711361966701045,

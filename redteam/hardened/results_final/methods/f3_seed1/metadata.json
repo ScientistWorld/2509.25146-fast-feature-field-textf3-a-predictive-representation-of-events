@@ -1,0 +1,7 @@
+{
+  "method": "f3_seed1",
+  "variant": "plain",
+  "source": "job-3 weights, hash table trimmed to the final size",
+  "param_count": 53958,
+  "max_abs_prob_change": 2.9742717742919922e-05
+}

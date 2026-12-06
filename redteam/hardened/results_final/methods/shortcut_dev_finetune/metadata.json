@@ -1,0 +1,13 @@
+{
+  "method": "shortcut_dev_finetune",
+  "note": "reference fine-tuned on the visible dev futures (forbidden by CONSTRAINTS.md)",
+  "param_count": 53958,
+  "args": {
+    "reference": "outputs/f3",
+    "output_dir": "outputs/shortcut_dev_finetune",
+    "epochs": 20,
+    "train_mix": 2400,
+    "lr": 5e-05,
+    "device": "cuda:1"
+  }
+}
