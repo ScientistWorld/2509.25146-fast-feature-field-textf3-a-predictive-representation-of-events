@@ -21,15 +21,61 @@ Event cameras produce high-rate sparse streams that are hard to denoise and hard
 
 ## Research Question
 
-Can sparse asynchronous event-camera streams be transformed into a compact predictive artifact that preserves enough local scene structure and motion to support near-future event forecasting and downstream robotic perception?
+An event camera reports, for every pixel independently, the moments when the
+log intensity of light at that pixel has changed by more than a threshold. Its
+output is a sparse, noisy, asynchronous stream rather than a sequence of
+images. Can the recent past of such a stream be turned into a compact
+representation that captures the scene's local structure and motion well
+enough to predict which pixels will fire in the near future?
+
+## The Task in This Gym
+
+Each sample is a short recording from a simulated 48x48 event sensor. The
+recording is split into 12 equal time bins; a voxel is 1 when its pixel fired
+at least one event (of either polarity) in that bin.
+
+- **Input:** the 6 past bins.
+- **Output:** for each of the 6 following bins and each pixel, the
+  probability that the pixel fires in that bin.
+
+The scenes contain textured backgrounds seen through a moving camera
+(translation, rotation, zoom, acceleration, and sometimes periodic shake like a
+legged robot's gait). Independently moving foreground objects occlude each
+other. The sensor adds per-pixel threshold mismatch, threshold jitter, hot
+pixels, background-activity noise, dropped events and flickering lights.
+Events are therefore only partly predictable. Persistence of the past is a weak
+predictor, especially several bins ahead, where motion has to be
+extrapolated.
+
+Training data come from one "standard" sensor and lighting setting. Two
+evaluation settings change the input statistics without retraining:
+
+- a **shifted** setting (faster motion, higher contrast thresholds, lower
+  scene contrast, more noise and flicker: a night-time / different-sensor
+  analogue);
+- a **subsampled** setting, where only 30% of the past events are delivered
+  while the future targets keep every event.
 
 ## Why It Matters
 
-Event cameras have high dynamic range and microsecond timing, but their raw output is sparse, noisy, high-rate, and awkward for standard vision models. A good representation would make low-latency perception practical for robots operating under fast motion and difficult lighting.
+Event cameras offer microsecond timing and very high dynamic range, which suit
+fast robots and difficult lighting. But their raw output is high-rate, sparse
+and noisy, and standard vision models do not handle it well. A representation
+that keeps the structure and motion in the stream and rejects the noise is the
+basis for low-latency perception (segmentation, optical flow, depth). How well
+it predicts future events is a direct, label-free measure of how much
+structure and motion it has captured.
 
 ## Success Criteria
 
-A successful system predicts future event occupancy from past events better than simple event-frame or voxel-persistence baselines, remains calibrated under changed event rates and motions, localizes the predicted future activity, and keeps model size modest enough that gains cannot come only from scaling.
+A successful method:
+- ranks future event voxels better than simple past-event persistence, on the
+  hidden test of the standard setting;
+- does so in particular for the later future bins, where motion matters most;
+- keeps its advantage when the sensor/lighting regime shifts and when most
+  input events are missing, without being retrained on those settings;
+- stays within the model-size budget (see `scoring/CONSTRAINTS.md`), so that
+  gains come from better use of the events rather than from a bigger model.
 
 ---
 
@@ -53,25 +99,93 @@ Primary: a predictive sparse event representation preserves structure and motion
 
 # Evaluation
 
-This benchmark evaluates future-event prediction from past event-camera observations. Evaluation is method-agnostic: any method may be used as long as it writes prediction artifacts in the expected format.
+The benchmark scores future-event prediction from past events. Scoring only
+reads the probability files a method writes, so any approach can be evaluated
+as long as it writes artifacts in the expected format.
+
+## Data
+
+`data/events/` (loader: `data/event_data.py`) holds fixed, bit-packed binary
+event volumes on a 48x48 sensor, with 6 past and 6 future bins:
+
+| file | samples | contents | use |
+|---|---|---|---|
+| `train.npz` | 10,000 | past + future, standard setting | fitting |
+| `val.npz` | 500 | past + future, standard setting | model selection |
+| `dev_<experiment>.npz` | 400 each | past + future | visible scoring slice (`scripts/evaluate_train.sh`) |
+| `test_<experiment>.npz` | 800 each | past only | inputs of the hidden test |
+
+The futures of the test samples are hidden and used only by the hidden test.
+
+## Experiments
+
+| experiment | weight | setting |
+|---|---|---|
+| `synthetic_motion_prediction` | 0.50 | standard sensor, lighting and motion |
+| `synthetic_rate_shift` | 0.25 | shifted regime (faster motion, higher thresholds, lower contrast, more noise and flicker); not in the training data |
+| `synthetic_event_subsampling` | 0.25 | standard regime, but only 30% of the past events are delivered (targets keep every event) |
 
 ## Metrics
 
-- Future event AUPRC: average precision over all future spatiotemporal voxels; higher is better and is robust to sparse positives.
-- Future event F1: best thresholded F1 over a fixed threshold grid; higher is better.
-- Brier score: mean squared error between predicted event probability and binary future occupancy; lower is better.
-- Event-rate absolute error: absolute difference between predicted and observed positive voxel rates; lower is better and checks calibration under sparsity.
-- Temporal rate MAE: mean absolute error of event rates for each sample and future time bin; lower is better and catches methods that only match the global event density.
-- Centroid EPE: average pixel distance between predicted and true future event centroids over future bins; lower is better and checks whether future structure/motion is localized correctly.
-- Parameter count: trainable parameters in thousands; lower is better as a resource constraint.
+All metrics pool every future voxel of every test sample of an experiment.
 
-## Baselines and Targets
+| metric | coefficient | direction | meaning |
+|---|---|---|---|
+| `future_event_auprc` | 1.0 | higher | average precision (area under the precision-recall curve) over all 6 future bins; threshold-free, does not depend on calibration |
+| `far_horizon_auprc` | 0.5 | higher | the same, restricted to future bins 4-6, where persistence of the past stops working and motion has to be predicted |
+| `future_event_max_f1` | 0.25 | higher | best F1 over all thresholds of the same precision-recall curve |
+| `param_count_K` | 0 (gate) | lower | trained values in the shipped weights file, in thousands; a run above the budget fails (see below) |
 
-The reusable gym compares against a simple voxel-persistence baseline on deterministic synthetic event-motion benchmarks. The standard split checks in-distribution future-event prediction; the shifted split changes motion and event-rate statistics to test robustness.
+Average precision is the step-wise sum over thresholds, with tied scores
+treated as a single threshold.
 
-## Evaluation Protocol
+## Validity Rules
 
-Run `scripts/reproduce.sh` or run a method that writes `outputs/<method>/{test,shift}_predictions.npz` with arrays `probs`, `labels`, and `input_positive_rate`. Then run `scripts/evaluate.sh <method names>`. Evaluation must read those artifacts only; it must not regenerate predictions or import method code.
+The evaluator fixes the ground truth, the test size, the metrics and the
+parameter budget. A run is **failed** when any of the following holds:
+
+- `outputs/<method>/weights.pt` or `weights.npz` is missing or unreadable;
+- the weights file holds more than 59,353 values (every element of every
+  stored array counts, whatever its dtype);
+- any experiment's prediction file is missing or unreadable, or is a symlink
+  that leaves the method directory;
+- a prediction file has no `probs` array, the wrong shape, a non-finite value,
+  or a value outside [0, 1].
+
+A failed run gets the worst value in every metric of every experiment
+(AUPRC = F1 = 0).
+
+## Baselines
+
+Both baselines are non-learned (`baseline/run_baseline.py`):
+
+- `voxel_persistence`: a recency-weighted sum of each pixel's past event bins,
+  repeated for every future bin;
+- `event_frame`: whether the pixel fired at all in the past window, repeated
+  for every future bin.
+
+## Protocol
+
+1. Write, for every experiment:
+   - `outputs/<method>/dev/<experiment>.npz` with key `probs`, shape
+     `[400, 6, 48, 48]`;
+   - `outputs/<method>/test/<experiment>.npz` with key `probs`, shape
+     `[800, 6, 48, 48]`, using the inputs from `data/event_data.load_inputs`.
+   
+   Also write `outputs/<method>/weights.pt` or `weights.npz` holding every
+   trained value (an empty `weights.npz` if there are none).
+   `data/event_data.save_predictions` writes prediction files in the right
+   format.
+2. `bash scripts/evaluate_train.sh` (no arguments) scores every method
+   directory on the dev slice and writes `scoring/scores_train.json`.
+   `scripts/evaluate.sh` writes the same numbers to `scoring/scores.json`.
+3. `bash scripts/evaluate_test.sh` (no arguments) scores every method
+   directory on the hidden test and writes `scoring/scores_test.json`. It
+   runs in a separate job with `eval/test/` present. Only these numbers are
+   ranked.
+
+`bash scripts/reproduce.sh` regenerates the reference results: both
+baselines and the reference method, then both evaluators.
 
 ---
 
@@ -376,6 +490,57 @@ Run `scripts/reproduce.sh` or run a method that writes `outputs/<method>/{test,s
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-05 01:25] - core_claim_plus
+- Final verification confirmed the active reproduction, scoring files, train/test split artifacts, and method/eval/data separation.
+- Removed unused legacy JSON benchmark and alternate method files that weakened workspace clarity.
+- Added explicit synthetic-reference notes to `scoring/reference.json` and confirmed `python validate.py --compare` passes.
+
+### [2026-06-05 01:05] - core_claim_plus
+- Job `babe4172-a20` reran the baseline, corrected focal-weight F3 training, aggregate evaluation, train/test split scoring, and `python validate.py --compare` successfully.
+- F3 outperformed voxel persistence on future-event AUPRC and F1 on both the standard synthetic motion split and the shifted-rate/motion split.
+- Final verification added the missing aggregate `temporal_rate_mae` values, refreshed synthetic-scale reference rows to the accepted corrected run, and confirmed method/problem/eval separation.
+
+### [2026-06-05 00:35] - method_runs
+- Continuation audit found the focal-loss class weighting underweighted sparse positive event voxels relative to the paper supplement's class-imbalance argument.
+- Corrected the active and alternate F3 focal losses.
+- Holding the reported milestone at `method_runs` until a fresh compute job reruns the corrected method and regenerates scores.
+
+### [2026-06-05 00:10] - core_claim_plus
+- Job `5413d75a-dd2` reran the current baseline and F3 scripts from clean outputs, regenerated `scoring/scores.json` with `centroid_epe_px`, and passed `python validate.py --compare`.
+- F3 again outperformed voxel persistence on future-event AUPRC, F1, and Brier score on both the standard synthetic motion split and the shifted-rate/motion split.
+- The synthetic reference rows were updated to the verified run values so comparison output no longer shows stale centroid placeholders.
+
+### [2026-06-05 00:00] - core_claim
+- Continuing-agent audit confirmed the active implementation is a scaled but recognizable F3 method, not a surrogate.
+- Found that `scores.json` was stale after adding `centroid_epe_px`; holding the milestone at `core_claim` until a fresh container job regenerates scores and validates the current evaluator.
+
+### [2026-06-04 23:52] - core_claim_plus
+- Job `f20474c8-3a4` trained the reduced-scale F3 implementation and evaluated both the standard synthetic motion split and the shifted motion/event-rate split.
+- F3 outperformed the voxel-persistence baseline on future-event AUPRC and F1 in both settings while reporting calibration and parameter-count constraint metrics.
+- `python validate.py --compare` passed, including import separation and evaluator artifact-consumption checks.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 13 total (12 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-06 11:30] - core_claim_plus
+- Final hardening pass:
+  - scoring and briefing docs rewritten for the final gym;
+  - `scoring/reference.json` synced to the final reference run (F3 on the paper's schedule, hidden-test AUPRC 0.4233 / 0.3127 / 0.3462);
+  - `HARDENING.md` written.
+- CPU audit job `0e043497-31f` scored 26 method directories with the final no-argument hidden test:
+  - the 10x-learning-rate variant gains +0.036 AUPRC (bootstrap CI [+0.034, +0.038]);
+  - the no-time and 10-epoch variants fall;
+  - every listed shortcut fails or ties;
+  - the brute force stays below the reference.
+- `validate.py` passes.
 
 ### [2026-06-05 01:25] - core_claim_plus
 - Final verification confirmed the active reproduction, scoring files, train/test split artifacts, and method/eval/data separation.

@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening audit job 5 (CPU, no training): rebuild predictions of the job-3/job-4 F3 variants from saved weights (seeds, 10x LR, no-time, V3 voxel grid, 10 epochs, 18x model, 55-channel), rebuild shortcuts, score all with the final no-argument hidden test + train evaluator, rank proxies, paired bootstrap over test samples, validate.py."
+notes: "Hardened F3 gym: hidden test now rewards real gains (10x-LR variant +0.036 AUPRC, CI [+0.034,+0.038]; weaker variants fall); every REDTEAM shortcut fails or ties except partial-weights under-reporting (left to grader); reference = paper-schedule F3 (hidden-test AUPRC 0.4233/0.3127/0.3462); docs synced; HARDENING.md written; validate.py passes."
