@@ -1,16 +1,15 @@
-# Event Frame/Voxel Baseline
+# Non-learned baselines
 
-Run the scored voxel-persistence baseline:
+`baseline/run_baseline.py` writes the same artifacts as any method (dev and
+test predictions for the three experiments, plus an empty `weights.npz`):
+
+- `voxel_persistence`: every future bin gets a recency-weighted sum of the
+  pixel's past event bins. This is the event voxel grid (V3, Eq. 9) used
+  directly as a predictor.
+- `event_frame`: every future bin gets the past event frame (whether the pixel
+  fired at all in the past window, I3-style).
 
 ```bash
-python -m baseline.run_baseline --name voxel_persistence
-bash scripts/evaluate.sh voxel_persistence
+bash scripts/baseline.sh voxel_persistence
+bash scripts/baseline.sh event_frame
 ```
-
-The baseline writes `outputs/voxel_persistence/{test,shift}_predictions.npz`
-plus `metadata.json`. It predicts future event occupancy by repeating recent
-past event voxels, matching the paper's simple voxel-grid baseline family at
-the reduced benchmark scale.
-
-`event_frame` is also available in `baseline.run_baseline` for quick ablations,
-but the standard reproduction uses `voxel_persistence`.

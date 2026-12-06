@@ -1,22 +1,55 @@
-# Train/Test Evaluation Design Notes
+# Gym Design Notes (final, after hardening)
 
-## Checks performed
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. Train invokes `eval/train/` and writes `scoring/scores_train.json`; test invokes `eval/test/` and writes `scoring/scores_test.json`.
-- Checked that neither split script hardcodes a default method name. Both score explicit method arguments or discover method output directories.
-- Checked `eval/train/` and `eval/test/` for cross-imports and shared helpers inside either split. The split evaluators are duplicated and independent.
-- Checked that evaluators consume saved prediction artifacts under `outputs/<method>/` and do not import from `method/`.
-- Checked for forbidden paper-agreement metric names and formulas in `scoring/reference.json`; none were present.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
-- Ran `bash -n` on both split scripts and parsed `scoring/reference.json` as JSON. No experiments were run.
+## Task
+Future-event prediction on a hidden, ESIM-style event-camera world. Each
+sample is a 48x48 crop with 6 past and 6 future binary bins. The world
+includes:
+- textured backgrounds seen through a moving camera (translation, rotation,
+  zoom, acceleration, periodic gait-like shake);
+- 0-4 occluding foreground objects with their own textures and rigid motions;
+- a sensor with per-pixel threshold mismatch, threshold jitter, 20 hot pixels,
+  background activity, drop-outs and flickering lights.
 
-## Changes made
-- Added `temporal_rate_mae` to both `eval/train/evaluate_predictions.py` and `eval/test/evaluate_predictions.py`. This measures per-sample, per-future-bin event-rate error, making it harder to game the score by matching only the global event density while putting activity in the wrong future time bins.
-- Added explicit `"slice": "train"` and `"slice": "test"` markers to the emitted score files and per-experiment score objects, so copy-paste or stale-artifact failures are easier to detect.
-- Completed all metric entries in `scoring/reference.json` with required `higher_is_better`, `coefficient`, and `description` fields.
-- Added `temporal_rate_mae` as a negative constraint metric in both existing experiments. No new experiments were created, and paper/reference result values were not edited.
+Three scored experiments:
+- `synthetic_motion_prediction` (weight 0.5): the standard regime.
+- `synthetic_rate_shift` (0.25): a night-like / different-sensor regime.
+- `synthetic_event_subsampling` (0.25): 30% of the past events delivered.
 
-## Runtime concerns for the next iteration
-- The train/test split is a deterministic half-split over existing `test_predictions.npz` and `shift_predictions.npz` artifacts. This is lightweight and method-connected, but the runner should confirm the sample counts are large enough that half-slice metrics are not noisy.
-- The new `temporal_rate_mae` should be checked for saturation. If most methods get nearly identical values, it should be reweighted or replaced with a sharper temporal-structure metric.
-- Existing reference result entries do not include `temporal_rate_mae` because this iteration did not run evaluators or alter result numbers. The next runner should regenerate train/test score files and decide whether the aggregate scoring tool needs reference result backfill.
-- The external paper markdown path supplied in the prompt was not present on disk, so metric-choice review used the existing workspace documentation and evaluator/source context.
+## Data and secrecy
+- `eval/test/world.py` is the generator, with secret entropy.
+  `eval/test/build_world.py` wrote:
+  - `data/events/` (train 10,000, val 500, dev 400 per experiment with
+    futures, and test inputs 800 per experiment);
+  - `eval/test/answers/` (test futures).
+- Nothing outside `eval/test/` can regenerate the test futures.
+- Methods learn from fixed files, as from a recorded dataset. They cannot
+  simulate more data or compute the test objective.
+
+## Scoring
+- `eval/train` (dev slice) and `eval/test` (hidden test) are independent
+  copies with identical metrics and rules.
+- Scored metrics: pooled average precision over all future voxels
+  (coefficient 1.0), the same over future bins 4-6 (0.5), and the best F1 on
+  that curve (0.25).
+- Every metric is threshold-free or takes its operating point from the curve
+  itself, so no calibration or threshold is taken from the method.
+- Parameter budget: at most 59,353 values in the shipped weights file
+  (reference + 10%), counted by the evaluator for every array of any dtype.
+  It is a hard gate: a run over it fails.
+- Failed run: missing, invalid, non-finite, out-of-range or wrongly shaped
+  predictions, a symlink out of the method directory, missing weights, or
+  over budget. It gets worst values everywhere (AUPRC = F1 = 0).
+- No-argument scripts score every directory under `outputs/`. The scores file
+  is deleted first.
+
+## Reference
+F3 as in the paper: hash encoder, sum pooling, ConvNeXt V2 rho with 37x37
+receptive field and 32 channels, linear psi, focal loss. Paper schedule:
+AdamW 5e-5 to 5e-6 linear, wd 0.01, batch 8, 200 epochs, input-event
+subsampling. 53,958 parameters.
+
+## Where to look
+- `HARDENING.md`: what changed in the last iteration, with before/after
+  numbers.
+- `redteam/hardened/`: the audit harness and its results.
+- `REDTEAM.md`: the audit of the pre-hardening gym.

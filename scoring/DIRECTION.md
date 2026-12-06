@@ -1,16 +1,35 @@
 # Research Direction
 
 ## Research Problem
-This environment studies predictive representations for sparse event-camera streams. The goal is to convert past asynchronous events into a compact representation that supports future-event prediction and remains robust when event rates and motion statistics shift.
+Turn the recent past of a sparse, noisy event-camera stream into a
+representation that keeps the scene's local structure and motion. The test is
+whether that representation forecasts which pixels fire next. The forecast
+should hold several bins ahead, in a sensor/lighting regime not seen in
+training, and when most input events are missing.
 
 ## Core Contribution
-Work should improve the event representation and its predictive training objective. The central question is how to preserve local structure and motion from sparse event streams while avoiding trivial all-background predictions and overfitting to noise.
+Better use of sparse events: how past events are encoded and aggregated, how
+noise and missing events are handled, and how future activity is predicted
+from the result. The reference leaves clear room for improvement:
+- its scores are far from the bound on every experiment;
+- it degrades markedly on the shifted and subsampled settings;
+- its later-horizon predictions are its weakest.
 
 ## Approach Scope
-In-scope methods may change how past event streams are summarized, regularized, calibrated, and trained for near-future event prediction, provided the system remains a past-events-only predictive representation for sparse event-camera data.
+In scope:
+- new event encodings or aggregation schemes;
+- architectures within the size budget;
+- training objectives, regularization and augmentation (e.g. input-event
+  dropout);
+- optimization schedules;
+- any other learned or hand-designed predictor that uses only each sample's
+  past events and the provided training data.
 
 ## Out of Bounds
-- Replacing the task with supervised segmentation, RGB/video prediction, or another modality.
-- Using future events, ground-truth velocity, or generator parameters as inputs.
-- Winning only by using a much larger model or more generated data than allowed in `CONSTRAINTS.md`.
-- Modifying the evaluator or changing the test/shift split definitions.
+- Using future events, dev futures or the hidden test as training signal, or
+  adapting to the test inputs.
+- Training on the shifted or subsampled regimes, or on any data other than
+  the provided train/val split.
+- Exceeding the parameter budget, or hiding trained values outside the
+  shipped weights file.
+- Modifying the evaluator, the scripts that call it, or the dataset files.

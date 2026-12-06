@@ -2,7 +2,7 @@
   "experiments": {
     "synthetic_motion_prediction": {
       "description": "Future-event prediction on the gym's hidden-world event-camera crops (standard motion and event rates): predict which pixels fire in each of the next 6 time bins from the past 6 bins.",
-      "notes": "Scaled substitute for the paper's pre-training objective (Eq. 10) on M3ED/DSEC/MVSEC. The paper reports no future-event AUPRC; its own numbers (downstream tasks) are kept under _paper_reported. Rows here are the gym's reference run, not paper values.",
+      "notes": "Scaled substitute for the paper's pre-training objective (Eq. 10) on M3ED/DSEC/MVSEC: 48x48 crops of a hidden ESIM-style event-camera world, 6 past / 6 future bins, 10,000 training sequences, 800 hidden test sequences. The paper reports no future-event AUPRC; its own (downstream) numbers are kept under _paper_reported and are not on this scale. Result rows are the gym's reference run (scripts/reproduce.sh: F3 on the paper's schedule, seed 0) scored by the hidden test, not paper values.",
       "weight": 0.5,
       "primary_metric": "future_event_auprc",
       "metrics": {
@@ -44,9 +44,9 @@
         },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.4204,
-          "far_horizon_auprc": 0.3664,
-          "future_event_max_f1": 0.4507,
+          "future_event_auprc": 0.4233,
+          "far_horizon_auprc": 0.3685,
+          "future_event_max_f1": 0.4533,
           "param_count_K": 53.958
         }
       }
@@ -95,9 +95,9 @@
         },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.3102,
-          "far_horizon_auprc": 0.2489,
-          "future_event_max_f1": 0.3455,
+          "future_event_auprc": 0.3127,
+          "far_horizon_auprc": 0.2497,
+          "future_event_max_f1": 0.3481,
           "param_count_K": 53.958
         }
       }
@@ -146,9 +146,9 @@
         },
         "f3": {
           "type": "proposed",
-          "future_event_auprc": 0.343,
-          "far_horizon_auprc": 0.3059,
-          "future_event_max_f1": 0.3952,
+          "future_event_auprc": 0.3462,
+          "far_horizon_auprc": 0.3079,
+          "future_event_max_f1": 0.395,
           "param_count_K": 53.958
         }
       }

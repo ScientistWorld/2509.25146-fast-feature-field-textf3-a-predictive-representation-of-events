@@ -1,3 +1,5 @@
+> **Historical (iteration 9).** This report describes the pre-hardening gym (40x40 synthetic line segments, 18-epoch F3, calibration metrics). The gym was rebuilt in the hardening iterations; see `HARDENING.md` and `DESIGN_NOTES.md` for the current design.
+
 # Verification Report
 
 ## Initial Assessment
