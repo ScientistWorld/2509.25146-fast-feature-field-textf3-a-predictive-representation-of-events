@@ -1,0 +1,7 @@
+{
+  "method": "f3_big",
+  "variant": "big",
+  "source": "/home/user/tmp/job3_weights/f3_big.pt",
+  "param_count": 994438,
+  "max_abs_prob_change_after_trim": 0.0
+}

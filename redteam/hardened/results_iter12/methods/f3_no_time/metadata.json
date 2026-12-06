@@ -1,0 +1,7 @@
+{
+  "method": "f3_no_time",
+  "variant": "no_time",
+  "source": "/home/user/tmp/job3_weights/f3_no_time.pt",
+  "param_count": 53958,
+  "max_abs_prob_change_after_trim": 0.0
+}

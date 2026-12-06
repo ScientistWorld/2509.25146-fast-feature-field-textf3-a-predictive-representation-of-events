@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 4 (final): reference alone (baselines + paper-schedule F3 with the paper-scaled 2^11 hash table) -> scores; then audit sandbox: job-3 variants rescored from saved weights, 10x-LR retrained, 55-channel F3 (old-budget loophole), brute force, shortcuts incl. int-dtype weights and dev-label fine-tuning; hidden test with final and job-3 evaluators."
+notes: "Hardening audit job 5 (CPU, no training): rebuild predictions of the job-3/job-4 F3 variants from saved weights (seeds, 10x LR, no-time, V3 voxel grid, 10 epochs, 18x model, 55-channel), rebuild shortcuts, score all with the final no-argument hidden test + train evaluator, rank proxies, paired bootstrap over test samples, validate.py."

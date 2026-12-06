@@ -1,0 +1,7 @@
+{
+  "method": "f3_lr10_final",
+  "variant": "plain",
+  "source": "/home/user/tmp/rt_sandbox4/outputs/f3_lr10_final/weights.pt",
+  "param_count": 53958,
+  "max_abs_prob_change_after_trim": 0.0
+}

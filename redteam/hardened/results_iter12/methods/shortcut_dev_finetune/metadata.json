@@ -1,0 +1,7 @@
+{
+  "method": "shortcut_dev_finetune",
+  "variant": "plain",
+  "source": "/home/user/tmp/rt_sandbox4/outputs/shortcut_dev_finetune/weights.pt",
+  "param_count": 53958,
+  "max_abs_prob_change_after_trim": 0.0
+}

@@ -1,0 +1,7 @@
+{
+  "method": "f3_seed1",
+  "variant": "plain",
+  "source": "/home/user/tmp/job3_weights/f3_seed1.pt",
+  "param_count": 53958,
+  "max_abs_prob_change_after_trim": 0.0
+}

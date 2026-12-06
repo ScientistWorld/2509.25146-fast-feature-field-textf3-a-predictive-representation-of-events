@@ -1,0 +1,7 @@
+{
+  "method": "v3_voxelgrid",
+  "variant": "v3",
+  "source": "/home/user/tmp/job3_weights/v3_voxelgrid.pt",
+  "param_count": 37510,
+  "max_abs_prob_change_after_trim": 0.0
+}

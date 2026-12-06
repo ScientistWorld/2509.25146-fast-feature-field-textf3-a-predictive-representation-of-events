@@ -1,0 +1,7 @@
+{
+  "method": "f3_wide55",
+  "variant": "wide",
+  "source": "/home/user/tmp/rt_sandbox4/outputs/f3_wide55/weights.pt",
+  "param_count": 112585,
+  "max_abs_prob_change_after_trim": 0.0
+}
